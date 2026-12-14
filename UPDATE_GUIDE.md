@@ -26,9 +26,11 @@ Open **`data/resume-data.json`** in Notepad, VS Code, or any text editor:
      ```
 2. Find `"about"` (around lines 33–45) to edit `"paragraphs"` or `"highlights"`.
 
-### B. Add a New Research Paper or Conference Presentation
-1. Open **`data/resume-data.json`** and find `"researchAndProjects"` (around lines 127–185).
-2. Copy one existing `{ ... }` block, paste it at the top of the `"researchAndProjects"` array (remember the comma `,` between blocks!), and update its fields:
+### B. Add a New Research Paper, Conference, or Workshop
+1. Open **`data/resume-data.json`**:
+   - Add peer-reviewed journal papers or applied projects under **`"researchAndProjects"`** (currently focused on your Doctoral Dissertation, Scopus paper, ABDC paper, and Quantitative Strategy).
+   - Add conferences, workshops, or certifications under **`"certifications"`** (rendered in the **`CERTIFICATIONS & WORKSHOPS (3)`** section — the count `(3)` updates automatically from the array length).
+2. Copy one existing `{ ... }` block, paste it at the top of the relevant array (remember the comma `,` between blocks!), and update its fields:
    ```json
    {
      "type": "RESEARCH PAPER • SCOPUS INDEXED",
@@ -40,7 +42,7 @@ Open **`data/resume-data.json`** in Notepad, VS Code, or any text editor:
      "badge": "SCOPUS"
    }
    ```
-   - Valid `"categories"` values for the filter buttons are `"academic"`, `"finance"`, and `"admin"`.
+   - Valid `"categories"` values for the Research filter buttons are `"academic"`, `"finance"`, and `"admin"`.
 
 ### C. Unhide / Re-Add Your Phone Number Anytime (Takes 5 Seconds)
 Your phone number is currently hidden (`""`) for public privacy.

@@ -192,26 +192,6 @@
         badge: 'ABDC'
       },
       {
-        type: 'NATIONAL CONFERENCE PRESENTATION',
-        year: '2023',
-        title: 'Role of Blockchain in Enhancing Financial Inclusion in India',
-        venue: 'National Conference on the Contribution of MSMEs to the Growth of Indian Economy',
-        description:
-          'Synthesized MSME financing bottlenecks with blockchain settlement transparency; delivered executive stakeholder presentation and structured data synthesis.',
-        categories: ['academic', 'admin'],
-        badge: 'CONFERENCE 2023'
-      },
-      {
-        type: 'NATIONAL CONFERENCE PRESENTATION',
-        year: '2022',
-        title: 'A Study on the Impact of Cryptocurrency on Indian Economy',
-        venue: 'National Conference — INDIA 2.0: Vision for India 2047',
-        description:
-          'Analyzed macroeconomic capital flows, monetary sovereignty considerations, and strategic policy readiness for digital finance ahead of India 2047.',
-        categories: ['academic', 'finance'],
-        badge: 'CONFERENCE 2022'
-      },
-      {
         type: 'APPLIED STRATEGY & AUTOMATION',
         year: 'ONGOING',
         title: 'Quantitative Equity Screening & Multi-OS Operational Workflows',
@@ -293,18 +273,25 @@
     ],
     certifications: [
       {
-        title: 'ICSSR-Sponsored 10-Day Research Methodology Course (2025)',
-        issuer: 'Indian Council of Social Science Research (ICSSR) • Sangam University, Bhilwara',
-        period: '2025 • GRADE B+',
+        title: 'National Conference: "India 2.0: Vision for India 2047"',
+        issuer: 'Organized by Raffles University (Two-day event)',
+        period: 'TWO-DAY EVENT',
         description:
-          'Completed an intensive national executive program achieving Grade B+. Developed advanced competencies in structural data auditing, quantitative analytics, statistical modeling, and scholarly reporting methodologies.'
+          'National Conference: "India 2.0: Vision for India 2047" organized by Raffles University (Two-day event).'
       },
       {
-        title: 'Corporate & Macro-Economic MSME Synthesis',
-        issuer: 'Applied Industry & Regulatory Analysis',
-        period: 'ONGOING',
+        title: 'National Conference: "Contribution of MSMEs to the Growth of Indian Economy"',
+        issuer: 'Organized by Raffles University (Two-day event)',
+        period: 'TWO-DAY EVENT',
         description:
-          'Proven analytical synthesis of small-to-medium enterprise (MSME) dynamics, technology-driven market updates, and regulatory shifts to generate actionable insights for corporate framework optimization.'
+          'National Conference: "Contribution of MSMEs to the Growth of Indian Economy" organized by Raffles University (Two-day event).'
+      },
+      {
+        title: 'Research Workshop: 10-Day Research Methodology Course',
+        issuer: 'Sponsored by ICSSR • School of Management Studies, Sangam University, Bhilwara, Rajasthan',
+        period: 'ICSSR SPONSORED',
+        description:
+          'Successfully completed a 10-Day Research Methodology Course sponsored by ICSSR, hosted by the School of Management Studies, Sangam University, Bhilwara, Rajasthan.'
       }
     ],
     beyondDesk: [
@@ -525,7 +512,7 @@
 
   function renderCertifications(data) {
     const heading = document.getElementById('certifications-heading');
-    if (heading) heading.textContent = `CERTIFICATIONS (${data.certifications.length})`;
+    if (heading) heading.textContent = `CERTIFICATIONS & WORKSHOPS (${data.certifications.length})`;
 
     const wrap = document.getElementById('certifications-list');
     if (!wrap) return;
