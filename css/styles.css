@@ -440,6 +440,50 @@ button {
   transform: translateY(-2px);
 }
 
+.featured-article-box {
+  margin-top: 1.35rem;
+  border: 1.5px solid var(--ink-black);
+  border-left: 4px solid var(--accent-market);
+  background: rgba(255, 255, 255, 0.56);
+  padding: 0.95rem 1.15rem;
+}
+
+.featured-article-kicker {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--accent-market);
+  margin-bottom: 0.3rem;
+}
+
+.featured-article-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--ink-black);
+  margin-bottom: 0.4rem;
+  transition: color var(--transition-fast);
+}
+
+.featured-article-title:hover {
+  color: var(--accent-market);
+}
+
+.featured-article-summary {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-charcoal);
+  margin: 0 0 0.8rem 0;
+}
+
+.featured-article-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
 /* ==========================================================================
    SECTION DIVIDERS & MORPHING EMBLEMS
    ========================================================================== */
@@ -1293,6 +1337,7 @@ button {
   .site-header,
   .dateline-bar,
   .hero-actions,
+  .featured-article-links,
   .section-divider,
   .trajectory-section,
   .filter-bar,
@@ -1323,11 +1368,21 @@ button {
   }
 
   .hero-kicker,
+  .featured-article-kicker,
+  .featured-article-title,
+  .featured-article-summary,
   .section-kicker,
   .card-kicker,
   .card-kicker.is-scopus {
     color: #111111 !important;
     font-weight: 700 !important;
+  }
+
+  .featured-article-box {
+    border-color: #000000 !important;
+    background: #ffffff !important;
+    padding: 0.65rem 0.85rem;
+    margin-top: 0.75rem;
   }
 
   .hero-title {

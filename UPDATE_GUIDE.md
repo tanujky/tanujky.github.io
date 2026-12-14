@@ -57,6 +57,14 @@ Your phone number is currently hidden (`""`) for public privacy.
 3. Save the file. The website automatically displays it in the Hero badges and the Contact footer section! (To hide it again, simply set `"phone": ""`.)
 4. If you also want your phone number on the downloadable PDF, replace `Dr_Tanuj_Kumar_Yadav_Resume_2026.pdf` with your updated PDF file using the same filename.
 
+### D. Update Your Featured LinkedIn Article Link
+1. Open **`data/resume-data.json`** and locate `"featuredArticle"` (right under `"profile"`).
+2. Paste your exact LinkedIn post URL into `"linkedinPostUrl": ""`:
+   ```json
+   "linkedinPostUrl": "https://www.linkedin.com/pulse/your-article-url/"
+   ```
+   Both the main resume page and `articles/systematic-credit-spreads-nifty-banknifty.html` will automatically display a **`LINKEDIN POST ↗`** button linking back to the original LinkedIn post.
+
 ---
 
 ## 2. How to Replace Your Profile Photo

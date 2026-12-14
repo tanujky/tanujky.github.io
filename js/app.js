@@ -36,6 +36,14 @@
         pdfResume: 'Dr_Tanuj_Kumar_Yadav_Resume_2026.pdf'
       }
     },
+    featuredArticle: {
+      kicker: 'FEATURED LINKEDIN ARTICLE • QUANTITATIVE DERIVATIVES',
+      title: 'Systematic Credit Spreads on NIFTY & BANKNIFTY: Engineering Defined-Risk Compounding in the Indian Derivatives Market',
+      summary: 'Worked NIFTY 50 (65-unit lot) Bull Put Spread • SEBI Dec 2026 VWAP & Expiry Rules • 21-to-7 DTE Theta Sweet Spot • 3 Quantitative Charts & 5-Point Risk Checklist',
+      pageUrl: 'articles/systematic-credit-spreads-nifty-banknifty.html',
+      githubMdUrl: 'https://github.com/tanujky/tanujky.github.io/blob/main/articles/systematic-credit-spreads-nifty-banknifty.md',
+      linkedinPostUrl: ''
+    },
     tickerItems: [
       { label: 'DEGREE', value: 'PH.D. COMMERCE (DEC 2026)', tone: 'green' },
       { label: 'QUALIFICATION', value: 'DUAL UGC-NET (COMMERCE & HRM)', tone: 'amber' },
@@ -390,6 +398,38 @@
     const downloadBtn = document.getElementById('btn-download-pdf');
     if (downloadBtn && p.links?.pdfResume) {
       downloadBtn.href = p.links.pdfResume;
+    }
+
+    const artWrap = document.getElementById('hero-featured-article');
+    const fa = data.featuredArticle;
+    if (artWrap && fa) {
+      artWrap.innerHTML = '';
+      artWrap.appendChild(el('div', 'featured-article-kicker', fa.kicker));
+      const titleLink = el('a', 'featured-article-title', fa.title);
+      titleLink.href = fa.pageUrl;
+      artWrap.appendChild(titleLink);
+      artWrap.appendChild(el('p', 'featured-article-summary', fa.summary));
+
+      const linksRow = el('div', 'featured-article-links');
+      const readBtn = el('a', 'btn-editorial btn-solid', 'READ FULL ARTICLE →');
+      readBtn.href = fa.pageUrl;
+      linksRow.appendChild(readBtn);
+
+      if (fa.githubMdUrl) {
+        const ghBtn = el('a', 'btn-editorial btn-outline', 'GITHUB ARCHIVE (.MD) ↗');
+        ghBtn.href = fa.githubMdUrl;
+        ghBtn.target = '_blank';
+        ghBtn.rel = 'noopener noreferrer';
+        linksRow.appendChild(ghBtn);
+      }
+      if (fa.linkedinPostUrl && fa.linkedinPostUrl.trim()) {
+        const liBtn = el('a', 'btn-editorial btn-outline', 'LINKEDIN POST ↗');
+        liBtn.href = fa.linkedinPostUrl.trim();
+        liBtn.target = '_blank';
+        liBtn.rel = 'noopener noreferrer';
+        linksRow.appendChild(liBtn);
+      }
+      artWrap.appendChild(linksRow);
     }
   }
 
