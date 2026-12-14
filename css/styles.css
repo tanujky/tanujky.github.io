@@ -886,6 +886,35 @@ button {
   font-weight: 700;
 }
 
+.card-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.card-action-link {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ink-black);
+  padding: 0.28rem 0.65rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.card-action-link.is-primary {
+  background: var(--ink-black);
+  color: var(--bg-paper);
+}
+
+.card-action-link:hover {
+  background: var(--accent-market);
+  border-color: var(--accent-market);
+  color: #ffffff;
+}
+
 /* ==========================================================================
    DARK INK SECTIONS (SKILLS & CONTACT/FOOTER)
    ========================================================================== */
@@ -1338,6 +1367,7 @@ button {
   .dateline-bar,
   .hero-actions,
   .featured-article-links,
+  .card-links-row,
   .section-divider,
   .trajectory-section,
   .filter-bar,

@@ -44,8 +44,12 @@ An interactive, animated, editorial newspaper-style personal resume website for 
 │   ├── profile-photo.webp                  # Optimized portrait photo (WebP)
 │   └── profile-photo.png                   # Fallback portrait photo (PNG)
 ├── articles/
-│   ├── systematic-credit-spreads-nifty-banknifty.html  # Linked broadsheet article page + SVG figures
-│   └── systematic-credit-spreads-nifty-banknifty.md    # Markdown archive saved in GitHub
+│   ├── systematic-credit-spreads-nifty-banknifty.html                # LinkedIn derivatives article + 3 SVG charts
+│   ├── systematic-credit-spreads-nifty-banknifty.md                  # Markdown archive saved in GitHub
+│   ├── blockchain-financial-inclusion-india.html                     # Scopus 2026 paper reader + tables/chart
+│   ├── blockchain-financial-inclusion-india.md                       # Scopus 2026 Markdown archive
+│   ├── cryptocurrency-adoption-economic-empowerment-india.html       # ABDC 2025 paper reader + SEM diagram
+│   └── cryptocurrency-adoption-economic-empowerment-india.md         # ABDC 2025 Markdown archive
 ├── Dr_Tanuj_Kumar_Yadav_Resume_2026.pdf    # Downloadable privacy-safe 2-page PDF resume
 ├── README.md                               # Project documentation
 └── UPDATE_GUIDE.md                         # Step-by-step maintenance & publishing manual

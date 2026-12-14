@@ -42,7 +42,11 @@
       summary: 'Worked NIFTY 50 (65-unit lot) Bull Put Spread • SEBI Dec 2026 VWAP & Expiry Rules • 21-to-7 DTE Theta Sweet Spot • 3 Quantitative Charts & 5-Point Risk Checklist',
       pageUrl: 'articles/systematic-credit-spreads-nifty-banknifty.html',
       githubMdUrl: 'https://github.com/tanujky/tanujky.github.io/blob/main/articles/systematic-credit-spreads-nifty-banknifty.md',
-      linkedinPostUrl: ''
+      linkedinPostUrl: '',
+      publishedPapers: [
+        { label: 'SCOPUS PAPER (2026) →', url: 'articles/blockchain-financial-inclusion-india.html' },
+        { label: 'ABDC PAPER (2025) →', url: 'articles/cryptocurrency-adoption-economic-empowerment-india.html' }
+      ]
     },
     tickerItems: [
       { label: 'DEGREE', value: 'PH.D. COMMERCE (DEC 2026)', tone: 'green' },
@@ -183,21 +187,25 @@
         type: 'RESEARCH PAPER • SCOPUS INDEXED',
         year: '2026',
         title: 'Blockchain and Financial Inclusion in India: A New Era for the Unbanked',
-        venue: 'European Economic Letters • Vol. 16, Issue 1, 2026',
+        venue: 'European Economic Letters • Vol. 16, Issue 1 (2026), pp. 834–844 • ISSN 2323-5233',
         description:
-          'Examines how distributed ledger infrastructure reduces friction, expands credit and payment access, and modernizes financial inclusion pathways for underbanked populations across India.',
+          'Co-authored with Dr. Manoj Kumar Meet, Prof. Sanjeev Kumar, and Dr. Deepak Dixit. Empirical correlation study (2017–2024) demonstrating strong positive associations between blockchain usage (r = +0.97), awareness (r = +0.95), and India\'s Financial Inclusion Index.',
         categories: ['academic', 'finance'],
-        badge: 'SCOPUS'
+        badge: 'SCOPUS',
+        pageUrl: 'articles/blockchain-financial-inclusion-india.html',
+        githubMdUrl: 'https://github.com/tanujky/tanujky.github.io/blob/main/articles/blockchain-financial-inclusion-india.md'
       },
       {
         type: 'RESEARCH PAPER • ABDC INDEXED',
         year: 'MAR 2025',
         title: 'Cryptocurrency Adoption and Economic Empowerment: Transforming Financial Inclusion in India\'s Emerging Markets',
-        venue: 'Advances in Consumer Research • Vol. 2, Issue 2, March 2025',
+        venue: 'Advances in Consumer Research • Vol. 2, Issue 2, March 2025, pp. 1159–1171',
         description:
-          'Investigates behavioral drivers of digital asset adoption in emerging Indian markets and evaluates socio-economic empowerment linkages within evolving regulatory frameworks.',
+          'Co-authored with Dr. Manoj Kumar Meet, Dr. Deepak Dixit, and Prof. Sanjeev Kumar. Structural Equation Modeling (SEM, N = 1,500) confirming significant positive paths from cryptocurrency adoption to financial inclusion (β = 0.45), user satisfaction (β = 0.52), trust (β = 0.33), and economic empowerment (β = 0.48).',
         categories: ['academic', 'finance'],
-        badge: 'ABDC'
+        badge: 'ABDC',
+        pageUrl: 'articles/cryptocurrency-adoption-economic-empowerment-india.html',
+        githubMdUrl: 'https://github.com/tanujky/tanujky.github.io/blob/main/articles/cryptocurrency-adoption-economic-empowerment-india.md'
       },
       {
         type: 'APPLIED STRATEGY & AUTOMATION',
@@ -429,6 +437,13 @@
         liBtn.rel = 'noopener noreferrer';
         linksRow.appendChild(liBtn);
       }
+      if (Array.isArray(fa.publishedPapers)) {
+        fa.publishedPapers.forEach((pp) => {
+          const ppBtn = el('a', 'btn-editorial btn-outline', pp.label);
+          ppBtn.href = pp.url;
+          linksRow.appendChild(ppBtn);
+        });
+      }
       artWrap.appendChild(linksRow);
     }
   }
@@ -504,6 +519,22 @@
 
       if (item.badge) {
         card.appendChild(el('span', 'card-badge-inline', item.badge));
+      }
+      if (item.pageUrl || item.githubMdUrl) {
+        const cardActions = el('div', 'card-links-row');
+        if (item.pageUrl) {
+          const readL = el('a', 'card-action-link is-primary', 'READ FULL PAPER →');
+          readL.href = item.pageUrl;
+          cardActions.appendChild(readL);
+        }
+        if (item.githubMdUrl) {
+          const mdL = el('a', 'card-action-link', 'GITHUB ARCHIVE (.MD) ↗');
+          mdL.href = item.githubMdUrl;
+          mdL.target = '_blank';
+          mdL.rel = 'noopener noreferrer';
+          cardActions.appendChild(mdL);
+        }
+        card.appendChild(cardActions);
       }
       wrap.appendChild(card);
     });
