@@ -1,0 +1,311 @@
+{
+  "_comment": "Single Source of Truth for Dr. Tanuj Kumar Yadav's Resume Website. Edit values below to update text across the site. Leave 'phone' empty to keep your phone number private.",
+  "meta": {
+    "brandMark": "DR. TANUJ KUMAR.",
+    "volume": "VOL. MMXXVI",
+    "edition": "EDITION: DEC 2026",
+    "mastheadLocation": "REWARI, HARYANA",
+    "seoTitle": "Dr. Tanuj Kumar Yadav — Ph.D. in Commerce | FinTech, Financial Markets & Corporate Administration",
+    "seoDescription": "Editorial resume & executive dossier of Dr. Tanuj Kumar Yadav — Ph.D. in Commerce (Completed Dec 2026), Dual UGC-NET (Commerce & HRM), Scopus & ABDC Researcher, Independent Portfolio Manager, and Corporate Administration Specialist.",
+    "siteUrl": "https://tanujky.github.io/"
+  },
+  "profile": {
+    "name": "DR. TANUJ KUMAR YADAV",
+    "shortName": "Dr. Tanuj Kumar Yadav",
+    "headline": "Doctorate in Commerce (FinTech & Financial Markets) | Corporate Administration & Operations | Quantitative Equity & Derivatives Strategist | UGC-NET Qualified (Commerce & HRM)",
+    "photo": "assets/profile-photo.webp",
+    "photoFallback": "assets/profile-photo.png",
+    "country": "INDIA",
+    "location": "Puran Nagar, Rewari, Haryana 123401, India",
+    "locationBadge": "BASED IN PURAN NAGAR, REWARI (HR), 123401",
+    "email": "raotanujkumaryadav@gmail.com",
+    "phone": "",
+    "_phoneComment": "Privacy Rule: Keep 'phone' as \"\" to hide it everywhere. Add a number string (e.g. \"+91-XXXXXXXXXX\") anytime to display it automatically.",
+    "links": {
+      "linkedin": "",
+      "github": "https://github.com/tanujky",
+      "pdfResume": "Dr_Tanuj_Kumar_Yadav_Resume_2026.pdf"
+    }
+  },
+  "tickerItems": [
+    { "label": "DEGREE", "value": "PH.D. COMMERCE (DEC 2026)", "tone": "green" },
+    { "label": "QUALIFICATION", "value": "DUAL UGC-NET (COMMERCE & HRM)", "tone": "amber" },
+    { "label": "INDEXING", "value": "SCOPUS (2026) & ABDC (2025)", "tone": "green" },
+    { "label": "MARKETS", "value": "EQUITY & DERIVATIVES STRATEGY", "tone": "neutral" },
+    { "label": "OPERATIONS", "value": "70 WPM • TALLY ERP • PYTHON", "tone": "neutral" }
+  ],
+  "about": {
+    "label": "ABOUT",
+    "paragraphs": [
+      "Doctorate in Commerce (Completed — December 2026, Alabbar School of Management, Raffles University, Neemrana) and dual UGC-NET qualifier (Commerce & Human Resource Management) bridging rigorous FinTech scholarship with disciplined corporate administration and quantitative capital markets analysis.",
+      "Doctoral research investigates cryptocurrency adoption, blockchain architecture, and structural impacts on the Indian financial market — substantiated by peer-reviewed publications in Scopus (European Economic Letters, 2026) and ABDC (Advances in Consumer Research, 2025) alongside national conference presentations on MSME growth and India 2047.",
+      "Combines independent Indian equity & derivatives portfolio management with high-precision operational execution — backed by an ICSSR-sponsored Research Methodology certification (Grade B+), verified 70 WPM corporate typing, Tally ERP, Python workflow automation, and multi-OS fluency."
+    ],
+    "highlights": [
+      { "k": "THESIS", "v": "A Critical Study on Impact of Cryptocurrency on Indian Financial Market" },
+      { "k": "FOCUS", "v": "FinTech & Financial Inclusion • Corporate Administration • Quantitative Markets" },
+      { "k": "METHODS", "v": "ICSSR Structural Data Auditing (Grade B+) • Technical & Fundamental Analysis" }
+    ]
+  },
+  "trajectory": {
+    "sectionTitle": "MARKET & ACADEMIC TRAJECTORY",
+    "subtitle": "Interactive milestone curve mapping scholarly credentials & quantitative market progression (2014 – 2026)",
+    "milestones": [
+      {
+        "year": "2014",
+        "code": "B.COM",
+        "title": "Bachelor of Commerce",
+        "detail": "S.S. Jain Subodh Commerce & Art College, University of Rajasthan, Jaipur (2011–2014)",
+        "value": 24,
+        "candle": { "open": 18, "high": 27, "low": 16, "close": 24 },
+        "tag": "FOUNDATION"
+      },
+      {
+        "year": "2016",
+        "code": "M.COM",
+        "title": "Master of Commerce",
+        "detail": "Guru Jambheshwar University of Science & Technology, Hisar (2014–2016)",
+        "value": 38,
+        "candle": { "open": 24, "high": 41, "low": 22, "close": 38 },
+        "tag": "POSTGRAD"
+      },
+      {
+        "year": "2019",
+        "code": "NET-HRM",
+        "title": "UGC-NET (HRM / IR / LW)",
+        "detail": "Qualified UGC-NET in Human Resource Management, Personnel Management, IR & Labor Welfare (Dec 2019)",
+        "value": 52,
+        "candle": { "open": 38, "high": 55, "low": 36, "close": 52 },
+        "tag": "NATIONAL ELIGIBILITY"
+      },
+      {
+        "year": "2020",
+        "code": "NET-COM",
+        "title": "UGC-NET (Commerce)",
+        "detail": "Qualified second UGC-NET in Commerce (Nov 2020) — Dual National Eligibility Milestone",
+        "value": 64,
+        "candle": { "open": 52, "high": 68, "low": 50, "close": 64 },
+        "tag": "DUAL UGC-NET"
+      },
+      {
+        "year": "2023",
+        "code": "CONF",
+        "title": "National Conferences (2022–23)",
+        "detail": "Presented Cryptocurrency & Blockchain inclusion research at INDIA 2.0 (2022) & MSME Growth Conference (2023)",
+        "value": 74,
+        "candle": { "open": 64, "high": 77, "low": 61, "close": 74 },
+        "tag": "SYNTHESIS"
+      },
+      {
+        "year": "2025",
+        "code": "ABDC+ICSSR",
+        "title": "ABDC Paper & ICSSR Course",
+        "detail": "Published in Advances in Consumer Research (Mar 2025) & completed ICSSR 10-Day Research Methodology (Grade B+)",
+        "value": 86,
+        "candle": { "open": 74, "high": 89, "low": 72, "close": 86 },
+        "tag": "PEER-REVIEWED"
+      },
+      {
+        "year": "DEC 2026",
+        "code": "PH.D.+SCOPUS",
+        "title": "Ph.D. Completed & Scopus Paper",
+        "detail": "Awarded Ph.D. in Commerce (Raffles University) & published in European Economic Letters (Scopus, Vol. 16, Issue 1)",
+        "value": 98,
+        "candle": { "open": 86, "high": 100, "low": 84, "close": 98 },
+        "tag": "DOCTORATE"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "DOCTORAL RESEARCHER — FINTECH, CRYPTOCURRENCY & INDIAN FINANCIAL MARKETS",
+      "organization": "Alabbar School of Management, Raffles University, Neemrana",
+      "period": "COMPLETED DEC 2026",
+      "categories": ["academic", "finance"],
+      "bullets": [
+        "Completed doctoral dissertation titled \"A Critical Study on Impact of Cryptocurrency on Indian Financial Market\", analyzing digital asset adoption, investor behavior, and financial infrastructure.",
+        "Published peer-reviewed empirical and conceptual research in Scopus-indexed (European Economic Letters, 2026) and ABDC-indexed (Advances in Consumer Research, 2025) journals.",
+        "Presented policy-oriented findings on blockchain financial inclusion and MSME economic transformation at national academic conferences (2022 & 2023)."
+      ]
+    },
+    {
+      "role": "INDEPENDENT PORTFOLIO MANAGER & QUANTITATIVE MARKET ANALYST",
+      "organization": "Indian Stock Market — Select Client Portfolio Advisory",
+      "period": "ACTIVE PURSUIT",
+      "categories": ["finance"],
+      "bullets": [
+        "Manages equity and derivatives portfolios for a select group of clients using disciplined risk-reward sizing and systematic market tracking.",
+        "Conducts deep technical price-action studies alongside fundamental balance-sheet and macro-economic valuation across Indian equities.",
+        "Applies Python-driven data workflows and structured research logs to refine strategy consistency and market responsiveness."
+      ]
+    },
+    {
+      "role": "CORPORATE ADMINISTRATION, OPERATIONS & MSME STRATEGY SPECIALIST",
+      "organization": "Administrative Governance, Tally ERP & Macro-Economic Workflows",
+      "period": "ACTIVE",
+      "categories": ["admin", "finance"],
+      "bullets": [
+        "Delivers disciplined administrative coordination, structured documentation, and rapid execution backed by a verified 70 WPM corporate typing speed.",
+        "Proficient in Tally ERP financial record-keeping, advanced MS Office Suite workflows, and mind-mapped operational architectures across Windows, macOS, and Linux.",
+        "Synthesizes MSME sector dynamics, regulatory updates, and technology-driven market shifts into actionable operational insights."
+      ]
+    }
+  ],
+  "researchAndProjects": [
+    {
+      "type": "DOCTORAL DISSERTATION • PH.D. COMMERCE",
+      "year": "DEC 2026",
+      "title": "A Critical Study on Impact of Cryptocurrency on Indian Financial Market",
+      "venue": "Alabbar School of Management, Raffles University, Neemrana",
+      "description": "Comprehensive doctoral investigation evaluating cryptocurrency adoption dynamics, decentralized market risks, regulatory implications, and structural effects on India's financial ecosystem.",
+      "categories": ["academic", "finance"],
+      "badge": "COMPLETED DEC 2026"
+    },
+    {
+      "type": "RESEARCH PAPER • SCOPUS INDEXED",
+      "year": "2026",
+      "title": "Blockchain and Financial Inclusion in India: A New Era for the Unbanked",
+      "venue": "European Economic Letters • Vol. 16, Issue 1, 2026",
+      "description": "Examines how distributed ledger infrastructure reduces friction, expands credit and payment access, and modernizes financial inclusion pathways for underbanked populations across India.",
+      "categories": ["academic", "finance"],
+      "badge": "SCOPUS"
+    },
+    {
+      "type": "RESEARCH PAPER • ABDC INDEXED",
+      "year": "MAR 2025",
+      "title": "Cryptocurrency Adoption and Economic Empowerment: Transforming Financial Inclusion in India's Emerging Markets",
+      "venue": "Advances in Consumer Research • Vol. 2, Issue 2, March 2025",
+      "description": "Investigates behavioral drivers of digital asset adoption in emerging Indian markets and evaluates socio-economic empowerment linkages within evolving regulatory frameworks.",
+      "categories": ["academic", "finance"],
+      "badge": "ABDC"
+    },
+    {
+      "type": "NATIONAL CONFERENCE PRESENTATION",
+      "year": "2023",
+      "title": "Role of Blockchain in Enhancing Financial Inclusion in India",
+      "venue": "National Conference on the Contribution of MSMEs to the Growth of Indian Economy",
+      "description": "Synthesized MSME financing bottlenecks with blockchain settlement transparency; delivered executive stakeholder presentation and structured data synthesis.",
+      "categories": ["academic", "admin"],
+      "badge": "CONFERENCE 2023"
+    },
+    {
+      "type": "NATIONAL CONFERENCE PRESENTATION",
+      "year": "2022",
+      "title": "A Study on the Impact of Cryptocurrency on Indian Economy",
+      "venue": "National Conference — INDIA 2.0: Vision for India 2047",
+      "description": "Analyzed macroeconomic capital flows, monetary sovereignty considerations, and strategic policy readiness for digital finance ahead of India 2047.",
+      "categories": ["academic", "finance"],
+      "badge": "CONFERENCE 2022"
+    },
+    {
+      "type": "APPLIED STRATEGY & AUTOMATION",
+      "year": "ONGOING",
+      "title": "Quantitative Equity Screening & Multi-OS Operational Workflows",
+      "venue": "Indian Capital Markets & Corporate Administration Stack",
+      "description": "Combines Python scripting, mind-mapping frameworks, Tally ERP, and technical/fundamental market analytics to streamline research and executive reporting.",
+      "categories": ["finance", "admin"],
+      "badge": "FINANCE & TECH"
+    }
+  ],
+  "skills": {
+    "containerTitle": "CORE COMPETENCIES & TECHNICAL STACK",
+    "groups": [
+      {
+        "groupTitle": "FINANCIAL MARKETS & RESEARCH",
+        "items": [
+          { "name": "Financial Markets & FinTech Research", "category": "finance" },
+          { "name": "Cryptocurrency & Blockchain Economics", "category": "academic" },
+          { "name": "Quantitative Equity & Derivatives Strategy", "category": "finance" },
+          { "name": "Technical & Fundamental Stock Analysis", "category": "finance" },
+          { "name": "Systematic Portfolio Management", "category": "finance" },
+          { "name": "Quantitative Research & Structural Data Auditing", "category": "academic" },
+          { "name": "Higher Education Instruction & Academic Writing", "category": "academic" }
+        ]
+      },
+      {
+        "groupTitle": "CORPORATE ADMINISTRATION & GOVERNANCE",
+        "items": [
+          { "name": "Corporate Administration & Operations", "category": "admin" },
+          { "name": "Human Resource Management & Industrial Relations", "category": "admin" },
+          { "name": "MSME & Macro-Economic Synthesis", "category": "admin" },
+          { "name": "Stakeholder Communication & Public Speaking", "category": "admin" },
+          { "name": "Verified 70 WPM Corporate Typing", "category": "admin" }
+        ]
+      },
+      {
+        "groupTitle": "PROGRAMMING & MULTI-OS AUTOMATION",
+        "items": [
+          { "name": "Python (Development Logic & Workflow Automation)", "category": "admin" },
+          { "name": "Tally ERP", "category": "admin" },
+          { "name": "MS Office Suite (Word, Excel, PowerPoint)", "category": "admin" },
+          { "name": "Multi-Platform OS (Windows, macOS, Linux)", "category": "admin" },
+          { "name": "Mind Mapping & Abstract Data Management", "category": "academic" }
+        ]
+      }
+    ]
+  },
+  "education": [
+    {
+      "degree": "PH.D. IN COMMERCE (COMPLETED — DECEMBER 2026)",
+      "institution": "Alabbar School of Management, Raffles University, Neemrana",
+      "period": "COMPLETED 12/2026",
+      "detail": "Doctoral Thesis: \"A Critical Study on Impact of Cryptocurrency on Indian Financial Market\""
+    },
+    {
+      "degree": "UGC-NET — COMMERCE",
+      "institution": "University Grants Commission — National Eligibility Test",
+      "period": "QUALIFIED NOV 2020",
+      "detail": "National qualification for Assistant Professor & Higher Education Scholarship in Commerce."
+    },
+    {
+      "degree": "UGC-NET — HRM / PERSONNEL MANAGEMENT / INDUSTRIAL RELATIONS / LABOR WELFARE",
+      "institution": "University Grants Commission — National Eligibility Test",
+      "period": "QUALIFIED DEC 2019",
+      "detail": "National qualification in Human Resource Management, Industrial Relations & Labor Welfare."
+    },
+    {
+      "degree": "MASTER OF COMMERCE (M.COM)",
+      "institution": "Guru Jambheshwar University, Hisar",
+      "period": "2014 – 2016",
+      "detail": "Postgraduate specialization in Commerce, Finance & Management."
+    },
+    {
+      "degree": "BACHELOR OF COMMERCE (B.COM)",
+      "institution": "S.S. Jain Subodh Commerce & Art College, University of Rajasthan, Jaipur",
+      "period": "2011 – 2014",
+      "detail": "Undergraduate foundation in Accounting, Business Administration & Economics."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "ICSSR-Sponsored 10-Day Research Methodology Course (2025)",
+      "issuer": "Indian Council of Social Science Research (ICSSR) • Sangam University, Bhilwara",
+      "period": "2025 • GRADE B+",
+      "description": "Completed an intensive national executive program achieving Grade B+. Developed advanced competencies in structural data auditing, quantitative analytics, statistical modeling, and scholarly reporting methodologies."
+    },
+    {
+      "title": "Corporate & Macro-Economic MSME Synthesis",
+      "issuer": "Applied Industry & Regulatory Analysis",
+      "period": "ONGOING",
+      "description": "Proven analytical synthesis of small-to-medium enterprise (MSME) dynamics, technology-driven market updates, and regulatory shifts to generate actionable insights for corporate framework optimization."
+    }
+  ],
+  "beyondDesk": [
+    { "icon": "chess", "label": "CHESS & STRATEGIC PLANNING" },
+    { "icon": "book", "label": "LITERATURE & CORPORATE BIOGRAPHIES" },
+    { "icon": "cpu", "label": "TECH & WORKFLOW AUTOMATION" },
+    { "icon": "pen", "label": "CALLIGRAPHY & REALISTIC SKETCHING" },
+    { "icon": "mountain", "label": "GYM & HIGH-ALTITUDE TREKKING" }
+  ],
+  "languages": [
+    "ENGLISH (BILINGUAL FLUENCY)",
+    "HINDI (BILINGUAL FLUENCY)"
+  ],
+  "contact": {
+    "heading": "LET'S\nTALK.",
+    "subtext": "Open to Corporate Administration, FinTech & Financial Markets Strategy, Quantitative Research, and University Faculty Roles.",
+    "web3formsAccessKey": "",
+    "formspreeEndpoint": "",
+    "_formNote": "Paste a free Web3Forms access key OR Formspree endpoint URL above to receive form submissions directly in your inbox. Until configured, clicking Send Message opens your pre-filled email client."
+  }
+}
