@@ -868,11 +868,26 @@
     });
   }
 
+  function revealAllForPrint() {
+    document.querySelectorAll('.reveal-item, .reveal-mask').forEach((node) => {
+      node.style.opacity = '1';
+      node.style.transform = 'none';
+      node.style.visibility = 'visible';
+    });
+  }
+
   function initInteractions(data) {
+    window.addEventListener('beforeprint', revealAllForPrint);
+
     // Print buttons
     ['btn-print-header', 'btn-print-hero'].forEach((id) => {
       const btn = document.getElementById(id);
-      if (btn) btn.addEventListener('click', () => window.print());
+      if (btn) {
+        btn.addEventListener('click', () => {
+          revealAllForPrint();
+          window.print();
+        });
+      }
     });
 
     // Copy email

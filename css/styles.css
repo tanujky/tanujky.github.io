@@ -1259,12 +1259,35 @@ button {
     margin: 12mm 14mm;
   }
 
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    text-shadow: none !important;
+  }
+
   body {
     background: #ffffff !important;
     background-image: none !important;
     color: #000000 !important;
-    font-size: 10pt;
-    line-height: 1.45;
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.48 !important;
+  }
+
+  /* Ensure un-scrolled GSAP sections never print faint */
+  .reveal-item,
+  .reveal-mask,
+  section,
+  footer,
+  .timeline-card,
+  .skill-pill {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .reveal-item,
+  .reveal-mask {
+    transform: none !important;
   }
 
   .site-header,
@@ -1292,28 +1315,77 @@ button {
 
   .hero-photo-wrap {
     box-shadow: none !important;
-    border-width: 1px;
+    border: 1.5px solid #000000 !important;
   }
 
   .photo-caption {
     display: none;
   }
 
+  .hero-kicker,
+  .section-kicker,
+  .card-kicker,
+  .card-kicker.is-scopus {
+    color: #111111 !important;
+    font-weight: 700 !important;
+  }
+
   .hero-title {
     font-size: 26pt;
+    color: #000000 !important;
     margin-bottom: 4pt;
   }
 
   .hero-tagline {
-    font-size: 10pt;
+    font-size: 10.2pt;
+    color: #000000 !important;
+    font-weight: 500;
     margin-bottom: 6pt;
+  }
+
+  .editorial-badge,
+  .editorial-badge.accent-green,
+  .card-badge-inline {
+    color: #000000 !important;
+    border-color: #000000 !important;
+    background: #ffffff !important;
+    font-weight: 700 !important;
+  }
+
+  .about-paragraphs p,
+  .ledger-k,
+  .ledger-v,
+  .card-org,
+  .card-desc,
+  .card-bullets,
+  .card-bullets li,
+  .card-period,
+  .card-title,
+  .section-heading,
+  .vertical-heading,
+  .email-anchor,
+  .social-pill {
+    color: #000000 !important;
+  }
+
+  .about-paragraphs p,
+  .card-desc,
+  .card-bullets {
+    font-size: 9.8pt !important;
+    font-weight: 400 !important;
+  }
+
+  .card-period,
+  .ledger-k,
+  .card-org {
+    font-weight: 600 !important;
   }
 
   .dark-ink-section {
     background: #ffffff !important;
     color: #000000 !important;
     padding: 1rem 0 !important;
-    border-top: 1px solid #000000;
+    border-top: 1.5px solid #000000;
   }
 
   .light-heading,
@@ -1321,17 +1393,27 @@ button {
   .skills-frame-title,
   .skill-group-title,
   .skill-pill,
+  .skill-pill span,
+  .contact-heading,
   .contact-subtext,
   .contact-meta-grid,
   .lang-pill,
+  .social-pill,
+  .beyond-label,
   .beyond-pill,
   .footer-colophon {
     color: #000000 !important;
-    border-color: #333333 !important;
+    border-color: #111111 !important;
+    background: #ffffff !important;
+  }
+
+  .skill-pill.is-dimmed {
+    opacity: 1 !important;
   }
 
   .skills-frame {
-    border-color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+    background: #ffffff !important;
     padding: 0.8rem;
   }
 
@@ -1344,9 +1426,32 @@ button {
     font-size: 20pt;
   }
 
+  .about-section,
+  .experience-section,
+  .research-section,
+  .education-section,
+  .certifications-section {
+    padding-top: 1.4rem !important;
+    padding-bottom: 0.6rem !important;
+  }
+
+  .section-kicker,
+  .section-heading {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .section-heading {
+    margin-bottom: 0.85rem !important;
+  }
+
+  .timeline-list {
+    gap: 0.95rem !important;
+  }
+
   .timeline-card {
     break-inside: avoid;
-    border-left-width: 1.5px;
+    border-left-width: 2px;
     border-left-color: #000000 !important;
   }
 
@@ -1358,6 +1463,11 @@ button {
   .contact-hero {
     text-align: left;
     margin-bottom: 0.8rem;
+    break-inside: avoid;
+  }
+
+  .contact-subtext {
+    margin: 0 0 0.75rem 0 !important;
   }
 
   .contact-direct-row,
