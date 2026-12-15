@@ -1,0 +1,73 @@
+{
+  "asOfDate": "2026-12-14",
+  "author": "Dr. Tanuj Kumar Yadav, Ph.D. (Commerce) | Independent Derivatives Researcher & Options Trader",
+  "spotIndices": {
+    "NIFTY": {
+      "close": 25931.50,
+      "lotSize": 65,
+      "notionalValueINR": 1685547.50,
+      "notionalLakhs": 16.86,
+      "expiryCycle": "Weekly (Tuesday) / Monthly & Quarterly (Last Tuesday)"
+    },
+    "BANKNIFTY": {
+      "close": 64391.65,
+      "lotSize": 30,
+      "notionalValueINR": 1931749.50,
+      "notionalLakhs": 19.32,
+      "expiryCycle": "Monthly & Quarterly (Last Tuesday)"
+    },
+    "FINNIFTY": {
+      "close": 28977.75,
+      "lotSize": 60,
+      "notionalValueINR": 1738665.00,
+      "notionalLakhs": 17.39,
+      "expiryCycle": "Monthly & Quarterly (Last Tuesday)"
+    },
+    "MIDCPNIFTY": {
+      "close": 14480.10,
+      "lotSize": 120,
+      "notionalValueINR": 1737612.00,
+      "notionalLakhs": 17.38,
+      "expiryCycle": "Monthly & Quarterly (Last Tuesday)"
+    }
+  },
+  "nseCircularReferences": {
+    "lotSizeRevision": "NSE/FAOP/70616 (Oct 3, 2025; effective Jan 2026 series)",
+    "tuesdayExpiryShift": "NSE/FAOP/68685 (Jun 23, 2025) & NSE/FAOP/68747 (Jun 25, 2025; effective Sep 1, 2025)"
+  },
+  "volatilityBenchmarks": {
+    "indiaVixDec14_2026": 14.97,
+    "indiaVix2020Peak": 83.61,
+    "indiaVix2020Avg": 26.75,
+    "indiaVix2025Low": 9.15,
+    "indiaVix2025Avg": 13.38,
+    "indiaVix2026High": 27.89,
+    "vixRegimes": {
+      "low": "10-13%",
+      "normal": "13-17%",
+      "elevated": "17-22%",
+      "spike": ">22%"
+    },
+    "historicalAvgVrpSpreadPts": 3.2
+  },
+  "pricingAssumptions": {
+    "riskFreeRate": 0.065,
+    "dividendYield": 0.012,
+    "calendarExpiries": [
+      "2026-12-29",
+      "2027-01-25",
+      "2027-02-23",
+      "2027-03-30"
+    ]
+  },
+  "statutoryCharges2026": {
+    "sttOptionsSellPct": 0.0015,
+    "sttOptionsExercisePct": 0.0015,
+    "sttEffectiveDate": "2026-04-01 (Union Budget 2026 revision from 0.10% to 0.15%)",
+    "nseTransactionChargeOptionsPct": 0.0003553,
+    "sebiTurnoverFeePct": 0.000001,
+    "stampDutyBuyPct": 0.00003,
+    "gstRatePct": 0.18,
+    "discountBrokeragePerOrderINR": 20.0
+  }
+}

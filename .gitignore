@@ -8,4 +8,5 @@ Conference & Workshop.png
 .DS_Store
 Thumbs.db
 *.tmp
+~$*
 .vscode/

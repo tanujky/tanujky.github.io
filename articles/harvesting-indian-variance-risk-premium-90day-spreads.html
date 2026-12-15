@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harvesting the Indian Variance Risk Premium: Why Hedged 90-Day Credit Spreads Outlast Weekly Expiry Noise — Dr. Tanuj Kumar Yadav</title>
+  <meta name="description" content="Why hedged 90-day Nifty 50 credit spreads outlast weekly expiry noise: empirical India VIX vs realized volatility spread, Theta/Gamma curves, and worked 25,000/24,200 PE case study." />
+  <meta name="author" content="Dr. Tanuj Kumar Yadav" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tanujky.github.io/articles/harvesting-indian-variance-risk-premium-90day-spreads.html" />
+  <meta property="og:title" content="Harvesting the Indian Variance Risk Premium: Why Hedged 90-Day Credit Spreads Outlast Weekly Expiry Noise" />
+  <meta property="og:description" content="Why hedged 90-day Nifty 50 credit spreads outlast weekly expiry noise: empirical India VIX vs realized volatility spread, Theta/Gamma curves, and worked 25,000/24,200 PE case study." />
+  <meta property="og:image" content="https://tanujky.github.io/assets/profile-photo.png" />
+  <link rel="canonical" href="https://tanujky.github.io/articles/harvesting-indian-variance-risk-premium-90day-spreads.html" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4F3E6' font-family='sans-serif' font-weight='900' font-size='28'%3ETK%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <style>
+    .paper-shell { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .paper-topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--rule-hairline); margin-bottom: 1.8rem; font-size: 0.68rem;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700;
+      border: 1px solid var(--ink-black); padding: 0.34rem 0.72rem;
+    }
+    .back-link:hover { background: var(--ink-black); color: var(--bg-paper); }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .paper-kicker { font-size: 0.66rem; letter-spacing: 0.12em; font-weight: 700; color: var(--accent-market); margin-bottom: 0.55rem; }
+    .paper-title {
+      font-family: var(--font-display); font-size: clamp(2.05rem, 4.5vw, 3.1rem); line-height: 1.04;
+      letter-spacing: 0.015em; text-transform: uppercase; margin: 0 0 1rem 0;
+    }
+    .citation-strip {
+      border-top: 1px solid var(--ink-black); border-bottom: 1px solid var(--ink-black);
+      padding: 0.85rem 0; margin-bottom: 1.8rem; font-size: 0.76rem; line-height: 1.6;
+    }
+    .paper-prose { font-family: var(--font-sans); font-size: 0.99rem; line-height: 1.76; color: var(--ink-charcoal); }
+    .paper-prose p { margin: 0 0 1.1rem 0; }
+    .paper-prose h2 {
+      font-family: var(--font-display); font-size: 1.65rem; letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--ink-black); border-top: 1px solid var(--ink-black); padding-top: 1.25rem; margin: 2rem 0 0.75rem 0;
+    }
+    .paper-prose h3 { font-family: var(--font-mono); font-size: 0.93rem; color: var(--ink-black); margin: 1.4rem 0 0.5rem 0; text-transform: uppercase; letter-spacing: 0.03em; }
+    .paper-prose h4 { font-family: var(--font-sans); font-size: 0.97rem; font-weight: 700; color: var(--ink-black); margin: 1.1rem 0 0.4rem 0; }
+    .paper-prose ul, .paper-prose ol { margin: 0.35rem 0 1.2rem 0; padding-left: 1.35rem; }
+    .paper-prose li { margin-bottom: 0.45rem; }
+    .article-callout {
+      border: 1.5px solid var(--ink-black); background: rgba(255,255,255,0.58);
+      padding: 1.15rem 1.35rem; margin: 1.6rem 0; font-size: 0.96rem; line-height: 1.7;
+    }
+    .callout-exec { border-left: 4px solid var(--accent-market); }
+    .callout-takeaways { border-left: 4px solid var(--accent-amber); background: rgba(255,251,235,0.8); }
+    .article-callout h3 { margin: 0 0 0.55rem 0; font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-black); }
+    .table-wrap { overflow-x: auto; margin: 1.4rem 0 1.8rem; border: 1.5px solid var(--ink-black); background: #fff; }
+    .data-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.75rem; }
+    .data-table th, .data-table td { border-bottom: 1px solid #D4D3C6; border-right: 1px solid #E5E4D8; padding: 0.55rem 0.72rem; text-align: left; vertical-align: top; }
+    .data-table th { background: var(--ink-black); color: var(--bg-paper); font-weight: 700; letter-spacing: 0.05em; }
+    .chart-figure {
+      margin: 1.8rem 0; border: 1.5px solid var(--ink-black); background: #FAFAF5;
+      padding: 0.75rem; box-shadow: 5px 5px 0 var(--ink-black);
+    }
+    .chart-figure img { display: block; width: 100%; height: auto; }
+    .chart-figure figcaption {
+      color: var(--ink-charcoal); font-family: var(--font-serif); font-style: italic;
+      font-size: 0.86rem; padding: 0.55rem 0.4rem 0.15rem; border-top: 1px solid #D4D3C6; margin-top: 0.6rem;
+    }
+    .math-block {
+      background: rgba(255,255,255,0.7); border: 1px solid var(--ink-black);
+      padding: 0.75rem 1rem; text-align: center; font-family: var(--font-mono);
+      font-size: 0.88rem; font-weight: 700; margin: 1.15rem 0;
+    }
+    code { background: rgba(10,10,10,0.06); padding: 0.1rem 0.32rem; font-family: var(--font-mono); font-size: 0.88em; }
+    @media print {
+      .paper-topbar, .paper-actions { display: none !important; }
+      .paper-shell { max-width: 100%; padding: 0; }
+      .chart-figure { box-shadow: none !important; break-inside: avoid; }
+      .table-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-mark">DR. TANUJ</a>
+      <nav class="site-nav" aria-label="Paper navigation">
+        <a href="../index.html#research">&larr; RESUME RESEARCH</a><a href="systematic-credit-spreads-nifty-banknifty.html">CREDIT SPREADS PRIMER</a><a href="margin-shield-capital-efficiency-defined-risk-spreads.html">PAPER 02</a><a href="selling-time-without-losing-sleep-dynamic-adjustments.html">PAPER 03</a><a href="hidden-cost-of-over-automation-positional-psychology.html">PAPER 04</a>
+        <button type="button" class="nav-print-btn" onclick="window.print()">PRINT PAPER</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="dateline-bar">
+    <div class="container dateline-inner">
+      <div class="dateline-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>INDIAN DERIVATIVES WORKING PAPER 01 • NIFTY 50 (65-UNIT LOT) • DEC 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="paper-shell">
+    <div class="paper-topbar">
+      <a href="../index.html#research" class="back-link">&larr; BACK TO RESUME</a>
+      <div class="paper-actions">
+        <a href="../assets/articles/docx/01_Harvesting_Indian_Variance_Risk_Premium_90Day_Spreads.docx" download class="filter-pill">DOWNLOAD (.DOCX) &darr;</a>
+        <a href="https://github.com/tanujky/tanujky.github.io/blob/main/articles/01_Harvesting_Indian_Variance_Risk_Premium_90Day_Spreads.md" target="_blank" rel="noopener noreferrer" class="filter-pill">GITHUB ARCHIVE (.MD) &#8599;</a>
+        <button type="button" class="filter-pill is-active" onclick="window.print()">PRINT / SAVE PDF</button>
+      </div>
+    </div>
+
+    <article>
+      <div class="paper-kicker">QUANTITATIVE DERIVATIVES WORKING PAPER 01 • VOLATILITY TERM STRUCTURE</div>
+      <h1 class="paper-title">Harvesting the Indian Variance Risk Premium: Why Hedged 90-Day Credit Spreads Outlast Weekly Expiry Noise</h1>
+
+      <div class="citation-strip">
+        <div><strong>Author:</strong> Dr. Tanuj Kumar Yadav, Ph.D. (Commerce) | Independent Derivatives Researcher &amp; Options Trader</div>
+        <div><strong>Market Standards:</strong> NSE December 2026 Contract Specs (NIFTY 65 &bull; BANKNIFTY 30 &bull; FINNIFTY 60 &bull; MIDCPNIFTY 120) &bull; Post-Budget 2026 0.15% STT</div>
+      </div>
+
+      <div class="paper-prose">
+        <p><strong>Market Benchmark:</strong> Nifty 50 Spot ~25,930 | India VIX 14.97% | NSE 65-Unit Lot Standard (Dec 2026)</p>
+<section class="article-callout callout-exec"><h3>Executive Summary</h3>
+<p>Every Tuesday across Indian derivatives desks, millions of option contracts change hands in pursuit of rapid weekly theta decay. Yet retail option-selling accounts persistently underperform the theoretical edge embedded in index options. The paradox stems not from a flaw in option selling itself, but from <strong>where along the term structure</strong> traders choose to harvest volatility.</p>
+<p>Indian index options exhibit a persistent, structurally positive <strong>Variance Risk Premium (VRP)</strong>: implied volatility (India VIX) consistently prices higher than subsequent 30-day realized volatility by an average spread of <strong>+3.25 volatility points</strong> across multi-year market regimes (2019–2026). That premium exists because institutional asset managers, FPIs, and mutual funds systematically buy Nifty puts to insure equity portfolios, pushing option implied volatility above fair actuarial variance.</p>
+<p>However, harvesting that VRP through 7-DTE or 0-DTE weekly contracts forces the trader into a hostile convexity regime where gamma explodes faster than theta compensates, turning routine 300-to-400-point overnight gaps into multi-week drawdowns. By migrating to <strong>hedged 90-day (quarterly) defined-risk credit spreads</strong>, traders step back into the <strong>90-to-30 DTE volatility sweet spot</strong>: capturing smooth, predictable theta decay with wide breakeven buffers (-4.22% cushion on a worked Nifty 25,000/24,200 Bull Put Spread at 65 units per lot), dramatically lower gamma sensitivity, and capped tail risk.</p>
+</section>
+<h2>1. The Structural Edge: Why the Indian Variance Risk Premium Exists</h2>
+<p>Options do not trade at the actuarial cost of expected movement; they trade at the clearing price of <strong>institutional insurance demand</strong>. In the Indian equity market, trillions of rupees in institutional assets—spanning domestic mutual funds, insurance portfolios, PMS mandates, and foreign portfolio investors—require continuous downside protection against macro shocks, global rate surprises, and geopolitical tail events. Because natural sellers of crash insurance are far scarcer than natural buyers, Nifty 50 put options persistently carry an implied volatility markup above what the index actually delivers over the life of the contract.</p>
+<p>Formally, the <strong>Variance Risk Premium (VRP)</strong> is defined as the spread between implied variance (proxied by annualized India VIX) and subsequent realized variance over the matching horizon:</p>
+<div class="math-block">VRP_t = IV_t - RV_t,t+30</div>
+<p>Across the 2019–2026 market cycle on the National Stock Exchange (NSE), this spread has remained positive across nearly every non-crisis month. Even after accounting for extreme regimes—the COVID-19 liquidity shock of March 2020 (when India VIX surged to 83.61 and annualized 26.75%), the low-volatility compression of late 2025 (when India VIX touched 9.15 and averaged 13.38%), and the 2026 normalization back toward ~15.0% (interrupted by a March 2026 volatility spike to 27.89%)—<strong>India VIX exceeded subsequent 30-day realized volatility in roughly 99% of calm-to-normal monthly observations, with an average VRP spread of +3.25 volatility points</strong>.</p>
+<figure class="chart-figure"><img src="../assets/articles/fig1_vrp_nifty_iv_vs_rv.png" alt="Figure 1: Multi-year comparison of India VIX vs 30-day Realized Volatility showing positive VRP spread" loading="lazy" /><figcaption>Figure 1: Multi-year comparison of India VIX vs 30-day Realized Volatility showing positive VRP spread</figcaption></figure>
+<p>For the quantitative option writer, Figure 1 reveals two foundational truths:</p>
+<ol>
+<li><strong>The edge is structural, not predictive.</strong> You do not need to forecast Nifty&#x27;s intraday direction to harvest VRP; you only need to stay solvent long enough for implied volatility to mean-revert toward realized movement.</li>
+<li><strong>VRP compression in low-VIX regimes punishes tight strikes.</strong> When India VIX sits between 10% and 13% (as in late 2025), the VRP cushion narrows. Selling near-the-money weekly options in low-VIX environments leaves almost zero room for surprise overnight gaps.</li>
+</ol>
+<h2>2. The Weekly Expiry Illusion: Why 0-DTE and 7-DTE Selling Fails Under Convexity</h2>
+<p>Following NSE&#x27;s transition of weekly and monthly index expiries to Tuesdays (Circular Ref. NSE/FAOP/68685 and NSE/FAOP/68747, effective September 1, 2025) and the recalibration of Nifty 50&#x27;s contract multiplier to <strong>65 units per lot</strong> (Circular Ref. NSE/FAOP/70616, effective for the 2026 series), weekly option writing looks deceptively attractive on a spreadsheet. A trader inspects an ATM or slightly OTM 7-DTE option and observes rapid daily theta decay—often ₹700+ per lot per day on an OTM weekly put versus ~₹168 per lot per day on a 90-day quarterly put.</p>
+<p>That comparison is mathematically incomplete because <strong>theta cannot be evaluated in isolation from gamma</strong>.</p>
+<p>Under Black-Scholes-Merton dynamics (modeled with an Indian risk-free rate r = 6.5% and Nifty dividend yield q = 1.2%), option time decay (Θ) and directional convexity (Γ) are bound together by the partial differential equation:</p>
+<div class="math-block">Θ + (1) / (2σ^2 S^2 Γ + r S Δ - r V = 0</div>
+<p>In plain execution terms: <strong>every extra rupee of daily theta offered by a short-dated weekly option is paid for with an exponential surge in gamma risk</strong>. Near expiry (under 7 DTE), ATM gamma rises 2.8x to 4.0x above 30–90 DTE levels. A single 100-point Nifty swing shifts an ATM weekly lot&#x27;s delta by over 12 units (equivalent to ₹780+ per point of gamma acceleration if unhedged), while a 3.5% OTM weekly strike sits dangerously close to spot.</p>
+<figure class="chart-figure"><img src="../assets/articles/fig2_theta_gamma_decay_curves.png" alt="Figure 2: Side-by-side comparison of Theta decay vs Gamma explosion across 90-day, 30-day, and 7-day Nifty options" loading="lazy" /><figcaption>Figure 2: Side-by-side comparison of Theta decay vs Gamma explosion across 90-day, 30-day, and 7-day Nifty options</figcaption></figure>
+<p>Consider what happens in practice when a retail trader sells weekly credit spreads for 10 consecutive Tuesdays:</p>
+<ul>
+<li><strong>Weeks 1 to 8:</strong> Nifty drifts or consolidates. The trader collects ₹1,800 to ₹2,400 per lot per week, reinforcing a false sense of consistency.</li>
+<li><strong>Week 9:</strong> A global tariff headline, RBI policy surprise, or crude oil spike causes Nifty to gap down 380–450 points at the 9:15 AM open. Because weekly short strikes sit only 1.2%–1.5% out of the money, the spread blows straight through both the short strike and the protective wing before any intraday stop-loss can trigger.</li>
+<li><strong>Net Result:</strong> Eight weeks of steady theta gains—plus statutory STT (hiked to 0.15% on option sell value from April 1, 2026) and bid-ask slippage across 16+ execution legs—are wiped out in a single morning.</li>
+</ul>
+<p>The quarterly 90-day horizon flips this risk geometry on its head. Between 90 DTE and 30 DTE, <strong>gamma stays remarkably flat and low</strong>, while theta decays steadily along a wide buffer zone. An unexpected 400-point gap on Nifty (roughly 1.54% at spot 25,930) causes only a modest temporary mark-to-market drawdown on a 90-day spread—leaving months of time value intact for the index to stabilize or mean-revert.</p>
+<h2>3. Worked Case Study: 90-Day Bull Put Credit Spread on Nifty 50 (Spot 25,930)</h2>
+<p>To quantify the exact risk-reward mechanics under December 2026 NSE contract standards, let us examine a complete, desk-ready quarterly spread entered with <strong>Nifty 50 spot at 25,930</strong>, <strong>India VIX at 14.97%</strong>, and <strong>90 Days to Expiry</strong> (targeting the <strong>30 March 2027</strong> quarterly Tuesday expiry) using the standardized <strong>65-unit Nifty lot size</strong>.</p>
+<h3>Trade Construction (1 Lot = 65 Units)</h3>
+<ul>
+<li><strong>Short Leg:</strong> Sell 1 lot <strong>Nifty 30 MAR 2027 25,000 PE</strong> @ <strong>₹310.00</strong> (Implied Volatility: 15.64%, Entry Delta: −0.26)</li>
+<li><strong>Long Protective Wing:</strong> Buy 1 lot <strong>Nifty 30 MAR 2027 24,200 PE</strong> @ <strong>₹145.00</strong> (Implied Volatility: 15.69%, Entry Delta: −0.13)</li>
+<li><strong>Spread Width:</strong> 25,000 - 24,200 = 800text points</li>
+<li><strong>Net Credit Collected:</strong> ₹310 - ₹145 = ₹165.00/textunit</li>
+<li><strong>Total Premium Credited per Lot:</strong> ₹165 × 65 = ₹10,725</li>
+<li><strong>Maximum Defined Risk:</strong> (800 - 165) = ₹635.00/textunit = ₹41,275/textlot</li>
+<li><strong>Expiry Breakeven Level:</strong> 25,000 - 165 = 24,835</li>
+<li><strong>Downside Cushion from Spot (25,930):</strong> 1,095text points (<strong>−4.22% drop tolerated without losing a single rupee at expiry</strong>)</li>
+<li><strong>Maximum Return on Risk (Max Profit / Max Loss):</strong> (₹10,725) / (₹41,275 = 25.98% over 90 days (approx. 17.9%–21.5% on ~₹50,000–₹60,000 blocked margin per cycle, or <strong>&gt;70% annualized gross potential</strong> before conservative cash reserves).</li>
+</ul>
+<figure class="chart-figure"><img src="../assets/articles/fig3_90day_spread_payoff.png" alt="Figure 3: Payoff diagram at expiry and T+30/T+60 interim curves for Nifty 25,000/24,200 Bull Put Spread" loading="lazy" /><figcaption>Figure 3: Payoff diagram at expiry and T+30/T+60 interim curves for Nifty 25,000/24,200 Bull Put Spread</figcaption></figure>
+<h3>How the Interim P&amp;L Curves (T+30 and T+60) Protect the Trader</h3>
+<p>Notice the blue (<code>T+30</code>) and green (<code>T+60</code>) curves in Figure 3. Unlike a 7-day spread—where the interim P&amp;L curve hugs the sharp, vertical cliff of the expiry payoff—the 90-day spread&#x27;s interim curves are <strong>smooth and gently sloped</strong>.</p>
+<p>Suppose Nifty drops 600 points during Week 3 (to 25,330), and VIX briefly ticks up 2 points:</p>
+<ul>
+<li>On a <strong>weekly 25,600/25,200 PE spread</strong>, Nifty 25,330 has already breached the short strike, triggering an immediate 55%–70% of max loss drawdown (<code>-₹14,000</code> to <code>-₹18,000</code> per lot) with almost no time left to recover.</li>
+<li>On the <strong>90-day 25,000/24,200 PE spread</strong>, Nifty 25,330 is still <strong>330 points above the short strike</strong> and <strong>495 points above breakeven</strong>. Even with 60 days still remaining (<code>T+30</code> curve), the spread shows only a mild mark-to-market dip of ~₹2,800 per lot—easily absorbed without panic adjustments. By <code>T+60</code> (30 DTE remaining), as long as Nifty holds above 25,500, the position already sits comfortably in net profit while still maintaining a 665-point buffer above the 24,835 breakeven.</li>
+</ul>
+<h3>Head-to-Head Comparison: 1 Quarterly 90-Day Spread vs. 12 Consecutive Weekly Spreads</h3>
+<p>Assume a trader tries to replicate the same ₹10,725/lot quarterly target by selling 12 consecutive weekly Bull Put Spreads (targeting ~₹900–₹1,100 net credit per week on a 300-point wide spread, e.g., selling ~1.3% OTM each Tuesday):</p>
+<ol>
+<li><strong>Execution Friction &amp; Statutory Drag:</strong> The 90-day spread requires <strong>2 legs entered once</strong> (and optionally closed once at 75% profit), totaling <strong>2 to 4 orders</strong> over an entire quarter. Twelve weekly spreads require <strong>24 to 48 orders</strong> over the exact same 90 days—multiplying STT (0.15% on sell value), exchange fees (0.03553%), brokerage, and bid-ask slippage by 12x.</li>
+<li><strong>Path-Dependency Trap:</strong> In 12 weekly cycles, Nifty only needs <strong>one</strong> bad macro week (a -2.5% to -3.5% weekly drop) to wipe out 4 to 6 weeks of winning credits. In a single 90-day cycle, Nifty can drop -3.5% in Week 2, bounce +2.8% in Week 5, consolidate in Week 8, and expire above 25,000 on March 30, 2027—paying the <strong>full ₹10,725/lot profit</strong> despite turbulent mid-quarter volatility.</li>
+</ol>
+<h2>4. Empirical Term-Structure Comparison: Weekly vs. Monthly vs. Quarterly</h2>
+<p>To summarize the structural trade-offs across the NSE derivatives term structure at Nifty Spot <strong>25,930</strong> (Lot Size <strong>65</strong>, Risk-Free Rate <strong>6.5%</strong>, IV ~<strong>14.8%–15.8%</strong>), Table 1 contrasts representative ~20–25 delta OTM Bull Put Spreads across the three primary expiry tenors.</p>
+<div class="table-wrap"><table class="data-table"><thead><tr>
+<th>Metric / Structural Dimension</th>
+<th>Weekly Expiry (7 DTE)</th>
+<th>Monthly Expiry (30 DTE)</th>
+<th>Quarterly Expiry (90 DTE)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Representative Short Strike (~22–26 Δ Put)</strong></td>
+<td>25,600 PE</td>
+<td>25,300 PE</td>
+<td>25,000 PE</td>
+</tr>
+<tr>
+<td><strong>Protective Wing (Defined-Risk Long Put)</strong></td>
+<td>25,300 PE (300-pt width)</td>
+<td>24,700 PE (600-pt width)</td>
+<td>24,200 PE (800-pt width)</td>
+</tr>
+<tr>
+<td><strong>Short Leg Premium (BSM Reference)</strong></td>
+<td>₹78.70 / unit</td>
+<td>₹171.10 / unit</td>
+<td>₹310.00 / unit</td>
+</tr>
+<tr>
+<td><strong>Spread Net Credit (₹ / Lot of 65)</strong></td>
+<td>~₹2,080 (₹32/u)</td>
+<td>~₹5,525 (₹85/u)</td>
+<td><strong>₹10,725 (₹165/u)</strong></td>
+</tr>
+<tr>
+<td><strong>Expiry Breakeven Level</strong></td>
+<td>25,568</td>
+<td>25,215</td>
+<td><strong>24,835</strong></td>
+</tr>
+<tr>
+<td><strong>Downside Breakeven Cushion (%)</strong></td>
+<td><strong>−1.40%</strong> (362 pts)</td>
+<td><strong>−2.76%</strong> (715 pts)</td>
+<td><strong>−4.22%</strong> (1,095 pts)</td>
+</tr>
+<tr>
+<td><strong>Short Strike Daily Theta (₹ / Lot)</strong></td>
+<td>₹717.19 / day</td>
+<td>₹326.66 / day</td>
+<td>₹168.34 / day</td>
+</tr>
+<tr>
+<td><strong>Lot Gamma (Δ Shift per 100-pt Move)</strong></td>
+<td><strong>3.86 Δ</strong> (High Convexity)</td>
+<td>1.81 Δ (Moderate)</td>
+<td><strong>1.01 Δ</strong> (Low &amp; Stable)</td>
+</tr>
+<tr>
+<td><strong>Estimated Margin Blocked (₹ / Lot)</strong></td>
+<td>~₹26,000 – ₹32,000</td>
+<td>~₹42,000 – ₹48,000</td>
+<td>~₹52,000 – ₹58,000</td>
+</tr>
+<tr>
+<td><strong>Sensitivity to 400-pt Overnight Gap Down</strong></td>
+<td><strong>Critical (−55% to −80% Max Loss)</strong></td>
+<td>Moderate (−18% to −28% Max Loss)</td>
+<td><strong>Low (−8% to −14% Max Loss)</strong></td>
+</tr>
+<tr>
+<td><strong>Orders Executed per 90-Day Quarter</strong></td>
+<td>24 – 48 Orders</td>
+<td>6 – 12 Orders</td>
+<td><strong>2 – 4 Orders</strong></td>
+</tr>
+</tbody></table></div>
+<h3>Interpreting the Table: Why Lower Daily Theta Produces Higher Annual Equity</h3>
+<p>At first glance, ₹717/day of short-leg theta on a 7-DTE put looks far superior to ₹168/day on a 90-DTE put. Yet notice the <strong>Lot Gamma</strong> and <strong>Gap Sensitivity</strong> rows:</p>
+<ul>
+<li>A 400-point overnight gap down pushes the 7-DTE 25,600 PE <strong>200 points deep in the money</strong> at the opening bell. Because weekly gamma is <strong>3.8x higher</strong> than quarterly gamma, delta balloons toward <code>-0.85</code> instantly, leaving zero recovery time.</li>
+<li>On the 90-DTE 25,000 PE, the same 400-point gap moves Nifty from 25,930 to 25,530—still <strong>530 points out of the money</strong> and <strong>695 points above breakeven</strong>. The trader does not even face a breach, and the elevated post-gap India VIX only makes rolling or managing the position later more profitable if needed.</li>
+</ul>
+<h2>5. Execution Rules: Managing the 90-Day Spread in Live Indian Markets</h2>
+<p>Executing 90-day quarterly spreads on NSE requires slightly different operational discipline than weekly trading, particularly around liquidity, early profit-taking, and VIX timing:</p>
+<ol>
+<li><strong>Enter on Red Days or VIX Expansions (IV &gt; 14%):</strong> While VRP stays positive across most months, entering a 90-day Bull Put Spread when Nifty pulls back 1%–2% and India VIX rises from 13% toward 16%–19% boosts net credit by ₹35–₹60 per unit (₹2,275–₹3,900 extra per lot) while simultaneously shifting your short strike lower.</li>
+<li><strong>Use Limit Orders Only on Far-Dated Contracts:</strong> Quarterly Nifty expiries (such as 30 March 2027) have active institutional liquidity at 500-point and 100-point strikes (25,000 PE, 24,500 PE, 24,200 PE), though bid-ask spreads can be ₹2–₹5 wide compared to ₹0.10 on weekly ATM strikes. Always price the spread mid-market via basket/limit orders rather than market orders; trading 4 orders per quarter makes spending 5 minutes working a limit fill worth thousands of rupees.</li>
+<li><strong>Harvest at 65%–75% of Max Profit (The 30-DTE Exit Rule):</strong> Never hold a 90-day credit spread into the final 14 days just to squeeze out the last ₹25–₹35 of premium. Once the spread decays to ~₹40–₹50 (capturing ₹7,500–₹8,100 per lot in 55–65 days), close the position and redeploy into the <strong>next</strong> 90-day cycle. Doing so avoids late-stage gamma risk altogether and increases capital velocity from 4 cycles/year to 5.5–6 overlapping cycles/year.</li>
+<li><strong>Respect the Margin Buffer:</strong> Even though max risk on the 25,000/24,200 PE spread is ₹41,275 and margin blocked is ~₹55,000, allocate <strong>₹1,00,000 total account capital per lot</strong> (keeping ~₹45,000 in liquid T-bills, liquid bees, or cash). That guarantees zero margin calls if India VIX doubles overnight and provides dry powder to adjust or scale in at superior volatility levels.</li>
+</ol>
+<section class="article-callout callout-takeaways"><h3>Key Takeaways for Indian Option Writers</h3>
+<ul>
+<li><strong>Trade the Term Structure, Not the Tuesday Rush:</strong> India VIX consistently trades ~3.25 volatility points above 30-day realized volatility; the edge belongs to traders who harvest that spread without stepping into weekly gamma landmines.</li>
+<li><strong>Prioritize Breakeven Cushion Over Headline Daily Theta:</strong> A 90-day 25,000/24,200 Bull Put Spread at Nifty 25,930 offers a <strong>−4.22% downside breakeven (24,835)</strong>—nearly three times the cushion of a 7-DTE weekly spread (−1.40%).</li>
+<li><strong>Embrace Low Turnover Under 2026 STT Rules:</strong> Cutting trade frequency from 12 weekly spreads to 1 quarterly spread slashes execution legs by 85%–90%, insulating net returns from the 0.15% options STT and intraday slippage.</li>
+<li><strong>Close Before Gamma Arrives:</strong> Book profits systematically at 65%–75% of max credit (typically around 30–35 DTE remaining) and roll forward into the next quarterly cycle.</li>
+<li><strong>Keep 40%–45% Cash Reserve:</strong> Defined-risk spreads cap your expiry loss, but holding unencumbered cash alongside blocked margin prevents forced liquidation during temporary VIX expansion.</li>
+</ul>
+</section>
+<p><em>Author Colophon: Research manuscript by Dr. Tanuj Kumar Yadav, Ph.D. (Commerce), grounded in December 2026 NSE contract specifications (Circulars NSE/FAOP/68685 &amp; NSE/FAOP/70616) and Black-Scholes-Merton derivatives analytics.</em></p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

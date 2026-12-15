@@ -42,6 +42,10 @@
       {
         "label": "ABDC PAPER (2025) →",
         "url": "articles/cryptocurrency-adoption-economic-empowerment-india.html"
+      },
+      {
+        "label": "4 DERIVATIVES PAPERS ↓",
+        "url": "#research"
       }
     ]
   },
@@ -200,6 +204,54 @@
       "badge": "ABDC",
       "pageUrl": "articles/cryptocurrency-adoption-economic-empowerment-india.html",
       "githubMdUrl": "https://github.com/tanujky/tanujky.github.io/blob/main/articles/cryptocurrency-adoption-economic-empowerment-india.md"
+    },
+    {
+      "type": "DERIVATIVES WORKING PAPER 01 • NIFTY 50 (65 LOT)",
+      "year": "DEC 2026",
+      "title": "Harvesting the Indian Variance Risk Premium: Why Hedged 90-Day Credit Spreads Outlast Weekly Expiry Noise",
+      "venue": "Indian Equity Derivatives Research Series • 2,545 Words • 3 Quantitative Figures",
+      "description": "Demonstrates the persistent +3.25 vol-point India VIX vs. realized volatility spread (2019–2026), compares 7/30/90-DTE Theta-Gamma decay, and models a worked 90-day Nifty 25,000/24,200 Bull Put Spread (₹10,725 credit/lot, 24,835 breakeven).",
+      "categories": ["finance", "academic"],
+      "badge": "WORKING PAPER",
+      "pageUrl": "articles/harvesting-indian-variance-risk-premium-90day-spreads.html",
+      "githubMdUrl": "https://github.com/tanujky/tanujky.github.io/blob/main/articles/01_Harvesting_Indian_Variance_Risk_Premium_90Day_Spreads.md",
+      "docxUrl": "assets/articles/docx/01_Harvesting_Indian_Variance_Risk_Premium_90Day_Spreads.docx"
+    },
+    {
+      "type": "DERIVATIVES WORKING PAPER 02 • CAPITAL & STT",
+      "year": "DEC 2026",
+      "title": "The Margin Shield: How Defined-Risk Spreads Fix Capital Efficiency After NSE's Lot-Size and STT Reset",
+      "venue": "Indian Equity Derivatives Research Series • 2,161 Words • 2 Quantitative Figures",
+      "description": "Benchmarks a ₹10 Lakh account across Nifty (65), Bank Nifty (30), FinNifty (60), and Midcap Nifty (120) under Budget 2026's 0.15% option STT—showing Iron Condors cut margin 65.7%, boost ROCE from 19.6% to 28.4%, and save ₹44,557/yr over weekly churn.",
+      "categories": ["finance", "academic"],
+      "badge": "WORKING PAPER",
+      "pageUrl": "articles/margin-shield-capital-efficiency-defined-risk-spreads.html",
+      "githubMdUrl": "https://github.com/tanujky/tanujky.github.io/blob/main/articles/02_Margin_Shield_Capital_Efficiency_Defined_Risk_Spreads.md",
+      "docxUrl": "assets/articles/docx/02_Margin_Shield_Capital_Efficiency_Defined_Risk_Spreads.docx"
+    },
+    {
+      "type": "DERIVATIVES WORKING PAPER 03 • DYNAMIC HEDGING",
+      "year": "DEC 2026",
+      "title": "Selling Time Without Losing Sleep: Dynamic Delta Adjustments and Tail-Risk Hedging on Nifty 50",
+      "venue": "Indian Equity Derivatives Research Series • 2,200+ Words • 2 Quantitative Figures",
+      "description": "Presents a 3-Act stress-test managing a Nifty 26,000 Bull Put Spread through a 900-point correction (VIX 14.2% to 21.5%) using −0.45 Δ triggers, zero-margin Iron Condor conversions, net-credit rolls, and a 4-regime VIX sizing matrix.",
+      "categories": ["finance", "academic"],
+      "badge": "WORKING PAPER",
+      "pageUrl": "articles/selling-time-without-losing-sleep-dynamic-adjustments.html",
+      "githubMdUrl": "https://github.com/tanujky/tanujky.github.io/blob/main/articles/03_Selling_Time_Without_Losing_Sleep_Dynamic_Adjustments.md",
+      "docxUrl": "assets/articles/docx/03_Selling_Time_Without_Losing_Sleep_Dynamic_Adjustments.docx"
+    },
+    {
+      "type": "DERIVATIVES WORKING PAPER 04 • BEHAVIORAL EXPECTANCY",
+      "year": "DEC 2026",
+      "title": "The Hidden Cost of Over-Automation: Why Slowing Down to Positional Hedged Spreads Beats Chasing Intraday Theta",
+      "venue": "Indian Equity Derivatives Research Series • 2,009 Words • 2 Quantitative Figures",
+      "description": "100-trade simulation on ₹10 Lakh capital demonstrating how 15% early profit-taking, slippage, and 1 failed API exit order flip an intraday algo from +18.0% to −9.0%, whereas 12 positional 90-day hedged spreads compound at +21.6% net.",
+      "categories": ["finance", "academic"],
+      "badge": "WORKING PAPER",
+      "pageUrl": "articles/hidden-cost-of-over-automation-positional-psychology.html",
+      "githubMdUrl": "https://github.com/tanujky/tanujky.github.io/blob/main/articles/04_Hidden_Cost_Of_Over_Automation_Positional_Psychology.md",
+      "docxUrl": "assets/articles/docx/04_Hidden_Cost_Of_Over_Automation_Positional_Psychology.docx"
     },
     {
       "type": "APPLIED STRATEGY & AUTOMATION",

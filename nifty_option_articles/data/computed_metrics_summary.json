@@ -1,0 +1,73 @@
+{
+  "fig1": {
+    "mean_vrp": 3.25,
+    "pct_positive_months": 99.0
+  },
+  "fig2": {
+    "7 DTE (Weekly)": {
+      "strike": 25600,
+      "price": 78.7,
+      "theta_lot": 717.19,
+      "gamma_lot_100pt": 3.86,
+      "theta_gamma_ratio": 18586.4
+    },
+    "30 DTE (Monthly)": {
+      "strike": 25300,
+      "price": 171.1,
+      "theta_lot": 326.66,
+      "gamma_lot_100pt": 1.81,
+      "theta_gamma_ratio": 18097.0
+    },
+    "90 DTE (Quarterly)": {
+      "strike": 25000,
+      "price": 316.53,
+      "theta_lot": 168.34,
+      "gamma_lot_100pt": 1.01,
+      "theta_gamma_ratio": 16594.4
+    }
+  },
+  "fig3": {
+    "iv_short_25000pe": 15.64,
+    "iv_long_24200pe": 15.69,
+    "net_credit_unit": 165.0,
+    "net_credit_lot": 10725.0,
+    "max_risk_unit": 635.0,
+    "max_risk_lot": 41275.0,
+    "breakeven": 24835
+  },
+  "fig4_5": {
+    "naked_cycle_charges": {
+      "brokerage": 80.0,
+      "stt": 270.56,
+      "exchange_txn": 76.9,
+      "sebi_fee": 0.22,
+      "stamp_duty": 1.08,
+      "gst": 28.28,
+      "total": 457.05
+    },
+    "hedged_cycle_charges": {
+      "brokerage": 160.0,
+      "stt": 470.34,
+      "exchange_txn": 176.26,
+      "sebi_fee": 0.5,
+      "stamp_duty": 5.48,
+      "gst": 60.62,
+      "total": 873.18
+    },
+    "weekly_cycle_total_drag": 1087.7,
+    "quarterly_cycle_total_drag": 1913.18,
+    "annual_weekly_drag": 52209.6,
+    "annual_quarterly_drag": 7652.72,
+    "annual_drag_saved": 44556.88
+  },
+  "fig6_7": {
+    "day1_short_25200pe": 199.98,
+    "day1_delta_25200pe": -0.23,
+    "day18_delta_25200pe": -0.45
+  },
+  "fig8_9": {
+    "pure_algo_net_inr": 180000.0,
+    "eroded_algo_net_inr": -90000.0,
+    "positional_net_inr": 216000.0
+  }
+}
