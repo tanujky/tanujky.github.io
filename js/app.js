@@ -13,7 +13,7 @@
    */
   const EMBEDDED_RESUME_DATA = {
     meta: {
-      brandMark: 'DR. TANUJ KUMAR.',
+      brandMark: 'DR. TANUJ',
       volume: 'VOL. MMXXVI',
       edition: 'EDITION: DEC 2026',
       mastheadLocation: 'REWARI, HARYANA'

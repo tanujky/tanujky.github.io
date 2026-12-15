@@ -1,6 +1,6 @@
 # Blockchain and Financial Inclusion in India: A New Era for the Unbanked
 
-**Journal:** *European Economic Letters* • ISSN `2323-5233` • Vol. 16, Issue 1 (2026), pp. 834–844 ([eelet.org.uk](http://eelet.org.uk))  
+**Journal:** *European Economic Letters* • ISSN `2323-5233` • Vol. 16, Issue 1 (2026), pp. 834–844 ([http://eelet.org.uk](http://eelet.org.uk))  
 **Indexing:** Scopus Indexed  
 **Authors:**
 1. **Tanuj Kumar Yadav** — Research Scholar, Alabbar School of Management, Raffles University, Neemrana, Rajasthan-301705 (`raotanujkumaryadav@gmail.com`)
@@ -20,7 +20,7 @@ The economic growth of rural India relies heavily on connecting isolated village
 
 ## 1. Introduction
 
-> *"All scientists and technologists should focus on relevant regions, particularly on rural technologies, to transform India's rural sector,"* — A.P.J. Abdul Kalam, former President of India.
+> *"All scientists and technologists should focus on relevant regions, particularly on rural technologies, to transform India's rural sector,"* — A.P.J Abdul Kalam, former President of India.
 
 Abdul Kalam emphasized that the key to India's progress lies in uplifting its rural areas through the use of technology. In 2017, more than 68% of India's population, which included 72% of the workforce, lived in rural regions (Chand, Srivastava, & Singh, 2017). This amounts to over 700 million individuals residing, working, and consuming in rural India (Census of India, 2001). Sadly, many of these communities remain isolated from both local and global supply chains, preventing them from participating in financial, trade, and labor markets beyond their immediate surroundings. This exclusion has significantly limited economic growth in rural areas, resulting in their lagging far behind urban centers in key developmental metrics like GDP, employment, literacy, poverty, and healthcare (Mukunthan, 2015). What truly separates rural and urban India is their access to global supply networks. While urban residents enjoy global markets for goods, services, and jobs, rural Indians largely do not. Therefore, improving access to supply chains is essential for rural India's development.
 
@@ -28,7 +28,7 @@ Developing a strong supply chain network in rural India depends heavily on achie
 
 While initiatives aimed at improving financial inclusion have led to more rural Indians opening bank accounts, these efforts have not ensured that they actively use these banking services. Many still struggle with physical access to financial institutions, face high service fees, or lack the financial literacy needed to navigate the system. As a result, over 190 million people still lack bank accounts (World Bank, 2017), and just 23% of rural account holders use their accounts regularly (NAFIS, 2017). Addressing financial inclusion in rural India requires overcoming these interconnected barriers.
 
-Blockchain technology has the potential to bridge this gap by connecting rural Indians to both local and international supply chains, addressing many of the obstacles faced by financial inclusion efforts. This paper suggests that blockchain can play a significant role by (1) providing digital financial services directly to rural areas, (2) lowering transaction costs, and (3) offering financial products better suited to local needs. Furthermore, due to its decentralized nature, blockchain can connect rural Indians to global markets. However, while blockchain offers potential solutions, its success is not guaranteed. For instance, although mobile banking apps should have made banking more accessible, they have had limited uptake among rural Indians (NAFIS, 2017). To ensure blockchain's effectiveness, it is essential to understand how this unique technology can gain widespread acceptance among diverse rural populations.
+Blockchain technology has the potential to bridge this gap by connecting rural Indians to both local and international supply chains, addressing many of the obstacles faced by financial inclusion efforts. This paper suggests that blockchain can play a significant role by (1) providing digital financial services directly to rural areas, (2) lowering transaction costs, and (3) offering financial products better suited to local needs. Furthermore, due to its decentralized nature, blockchain can connect rural Indians to global markets. However, while blockchain offers potential solutions, its success is not guaranteed. For instance, although mobile banking apps should have made banking more accessible, they have had limited uptake among rural Indians (NAFIS, 2017). To ensure blockchain's effectiveness, it's essential to understand how this unique technology can gain widespread acceptance among diverse rural populations.
 
 Research into technology adoption is well-established within the field of Information Systems (IS) (Venkatesh, Thong, & Xu, 2016). However, studies on blockchain and technology adoption specifically in rural India are limited. Existing research on blockchain adoption has mostly targeted professionals (e.g., Kamble, Gunasekaran, & Arha, 2018; Queiroz & Wamba, 2019), leaving it unclear how rural communities would engage with such technologies. While general studies on technology adoption in rural India have shown that adoption can lead to economic benefits (e.g., Venkatesh & Sykes, 2013; Venkatesh, Sykes, & Venkatraman, 2014), these studies haven't explored the adoption of complex technologies like blockchain. Although blockchain has unique features that might drive adoption (Hughes et al., 2019), underprivileged communities often gravitate toward simpler and more established solutions. This presents a significant challenge, as limited research suggests that adopting blockchain in rural areas could be a complex and nuanced process (Larios-Hernandez, 2017; Swan, 2017). Despite the vast body of research on technology adoption, blockchain adoption in rural Indian contexts remains relatively underexplored and is likely to face distinct challenges (see Johns, 2006, 2017).
 
@@ -59,16 +59,18 @@ Due to such exclusion, individuals often store cash at home and borrow informall
 Addressing financial exclusion in India requires tackling four major challenges:
 
 - **Challenge 1: Geographical Access / Access to Banking:** Only 5% of rural residents have access to a commercial bank branch (Varghese & Viswanathan, 2018), and only 23% use ATMs regularly (NAFIS, 2017).
-- **Challenge 2: Cost of Services:** With average rural household incomes of ₹8,000 per month (~$110), even small financial fees become a burden (NAFIS, 2017). High-interest rates and fees limit accessibility (Arun & Kamath, 2015; Varghese & Viswanathan, 2018).
+- **Challenge 2: Cost of Services:** With average rural household incomes of ₹8000 per month (~$110), even small financial fees become a burden (NAFIS, 2017). High-interest rates and fees limit accessibility (Arun & Kamath, 2015; Varghese & Viswanathan, 2018).
 - **Challenge 3: Inadequate Products:** Excluded individuals often lack credit history or collateral, rendering them ineligible for formal financial services (Banerjee, 2016). Errors in banking services further decrease trust in institutions.
 - **Challenge 4: Financial Literacy:** Only 11.3% of rural households have a sound understanding of financial concepts (NAFIS, 2017). Even when services are available, lack of financial knowledge prevents effective use (Bansal, 2014; Banerjee, 2016).
+
+These challenges are outlined in Table 2, and a stepwise model for overcoming them is illustrated in Figure 1.
 
 #### Table 2: Main Challenges to Financial Inclusion
 
 | Main Challenges | Description |
 | :--- | :--- |
 | 1. Limited Geographical Access | Significant distances to financial institutions and insufficient infrastructure. Only 5% of rural residents have a commercial bank branch nearby. |
-| 2. High Cost | Elevated interest rates for loans and excessive transaction fees make financial services inaccessible for households with low incomes. |
+| 2. High cost | Elevated interest rates for loans and excessive transaction fees make financial services inaccessible for households with low incomes. |
 | 3. Inadequate Financial Products | Existing products and services do not cater to the needs of rural communities, with rigid payment options, demand for credit history, and lack of trust in banks. |
 | 4. Poor Financial Literacy | Low levels of financial knowledge, awareness, and guidance result in confusion about available products and hinder effective use, even when accessible. |
 
@@ -151,10 +153,10 @@ The study aims to investigate the socio-economic and demographic determinants of
 ### 5.1. Data Collection
 This study relies on secondary data spanning the years 2017 to 2024. The dataset includes key indicators relevant to financial inclusion and blockchain adoption in India, particularly with a rural focus. The variables considered are average monthly income (in Indian Rupees), average age of the population, the percentage of urban and rural residents, the proportion of the educated population (defined as literacy plus secondary education), blockchain awareness percentage, usage of blockchain-based services, and the Financial Inclusion Index published by the Reserve Bank of India.
 
-Data for these indicators were sourced from reputable institutions: income-related information from SECC and World Bank estimates; demographic splits from the Census of India and UNDP; education data from NABARD and UNESCO; blockchain awareness and usage figures from ConsenSys.io and ResearchGate; and Financial Inclusion Index values from the RBI, Ernst & Young (EY), and related academic portals.
+Data for these indicators were sourced from a range of reputable institutions. Income-related information was drawn from the Socio Economic and Caste Census (SECC) and World Bank estimates. Demographic details, such as urban-rural population splits, came from the Census of India and the United Nations Development Programme (UNDP). Education data was obtained from NABARD and UNESCO. Blockchain awareness and usage figures were gathered from technology reports and platforms such as ConsenSys.io and ResearchGate. Lastly, the Financial Inclusion Index values were taken from the RBI, Ernst & Young (EY), and related academic portals.
 
 ### 5.2. Analysis Tools
-The analysis combined descriptive statistics and Pearson's correlation coefficient (`r`) using SPSS and Microsoft Excel to assess trends (2017–2024) and identify the strength and direction of associations with the Financial Inclusion Index.
+The analysis in this study involved a combination of descriptive and statistical techniques. A descriptive analysis was first conducted to examine annual trends in key socio-economic and blockchain-related indicators over the period from 2017 to 2024. To assess the strength and direction of relationships between financial inclusion and various independent variables, Pearson's correlation coefficient (`r`) was used. This allowed the study to identify how closely each variable was associated with the Financial Inclusion Index. The data analysis was carried out using SPSS and Microsoft Excel, both of which supported the generation of correlation matrices and data visualizations.
 
 ---
 
@@ -162,9 +164,9 @@ The analysis combined descriptive statistics and Pearson's correlation coefficie
 
 ### 6.1. Descriptive Summary
 
-#### Table 4: 2017–2024 Indicators for India (Rural-Focused Estimates)
+#### Table-4: 2017–2024 Indicators for India (Rural-Focused Estimates)
 
-| Year | Avg Income (₹/mo) | Avg Age | Urban % | Rural % | Educated % | Blockchain Awareness % | FI Index | Blockchain Services Used % |
+| Year | Avg Income (₹/mo)¹ | Avg Age² | Urban %³ | Rural %³ | Educated %⁴ | Blockchain Awareness %⁵ | FI Index⁶ | Blockchain Services Used %⁷ |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2017 | 8,000 | 28 | 31.2 | 68.8 | 70 | 5 | 60.1 | 0.5 |
 | 2018 | 8,500 | 28.5 | 32.5 | 67.5 | 71 | 8 | 56.4 | 1.5 |
@@ -175,11 +177,13 @@ The analysis combined descriptive statistics and Pearson's correlation coefficie
 | 2023 | 12,000 | 31 | 38.0 | 62.0 | 75 | 45 | 64.2 | 17.0 |
 | 2024 | 12,800 | 31.5 | 39.0 | 61.0 | 76 | 55 | 64.2 | 22.0 |
 
-*(Sources: NAFIS 2017–2022, World Bank Database, RBI Reports, MeitY Blockchain Strategy Paper 2021, and Statista 2017–2024.)*
+*(Sources: NAFIS (2017–2022), World Bank Database, RBI Reports, MeitY Blockchain Strategy Paper (2021), and Statista (2017–2024).)*
+
+This table summarizes the trends in socio-demographic indicators and blockchain metrics from 2017–2024. The period reflects a steady increase in income, education, and blockchain usage—especially after 2020.
 
 ### 6.2. Correlation Analysis
 
-#### Table 5: Correlation between FI Index and Socio-Economic Factors
+#### Table-5: Correlation between FI Index and Socio Economic Factors
 
 | Variable | Correlation with FI Index (r) |
 | :--- | :--- |
@@ -194,9 +198,13 @@ The analysis combined descriptive statistics and Pearson's correlation coefficie
 All variables show strong correlations with the Financial Inclusion Index, with blockchain-related metrics having the strongest positive associations.
 
 ### 6.3. Interpretation of Results
-The results of the correlation analysis offer compelling insights into the socio-economic and technological determinants of financial inclusion in India. Most notably, **blockchain usage (`r = +0.97`) and awareness (`r = +0.95`)** emerged as the strongest correlates of financial inclusion. This suggests that the adoption of blockchain-based tools can play a transformative role in bridging the financial divide, particularly by providing low-cost, decentralized alternatives to conventional banking systems.
+The results of the correlation analysis offer compelling insights into the socio-economic and technological determinants of financial inclusion in India. Most notably, **blockchain usage (`r = +0.97`) and awareness (`r = +0.95`)** emerged as the strongest correlates of financial inclusion. This suggests that the adoption of blockchain-based tools can play a transformative role in bridging the financial divide, particularly by providing low-cost, decentralized alternatives to conventional banking systems. These tools have the potential to overcome infrastructural and institutional barriers that often exclude rural populations from formal financial ecosystems.
 
-Moreover, education (`r = +0.90`) and average age (`r = +0.92`) show a strong positive relationship with financial inclusion. Income also positively correlates with inclusion (`r = +0.88`), reinforcing the idea that economic capacity enhances access to financial services. Geographically, urban population share correlates positively (`r = +0.85`) while rural share correlates negatively (`r = −0.85`), underscoring persistent digital and infrastructural disparities between rural and urban regions.
+Moreover, education (`r = +0.90`) and average age (`r = +0.92`) also show a strong positive relationship with financial inclusion. This indicates that digitally literate individuals and those with slightly more life experience are more likely to engage with and benefit from financial innovations. Income, too, positively correlates with inclusion (`r = +0.88`), reinforcing the idea that economic capacity significantly enhances access to financial services and tools.
+
+Geographical factors also play a crucial role. The share of the urban population demonstrates a strong positive association with financial inclusion (`r = +0.85`), whereas a higher rural population share correlates negatively (`r = −0.85`). This stark contrast highlights the persistent digital and infrastructural disparities between rural and urban regions, suggesting that rural outreach and localized digital literacy programs are essential to closing the inclusion gap.
+
+Together, these findings provide strong empirical support for the central hypothesis that socio-economic factors and blockchain adoption significantly impact financial inclusion. They also emphasize the need for targeted interventions focusing on education, technology adoption, and rural empowerment to ensure inclusive and equitable access to financial services across India.
 
 ---
 
@@ -204,17 +212,21 @@ Moreover, education (`r = +0.90`) and average age (`r = +0.92`) show a strong po
 
 This study reveals a clear and compelling link between blockchain adoption and financial inclusion in India's rural economy. The correlation analysis strongly rejects the null hypothesis (`H₀`), affirming that socio-economic and demographic variables—especially blockchain usage and awareness—are positively and significantly associated with the Financial Inclusion Index.
 
-Key policy and deployment recommendations include:
+These insights underscore the urgent need for targeted blockchain deployment strategies focused on rural India. The main recommendations include:
 - Launching digital literacy campaigns focused on blockchain applications in finance.
 - Appointing local financial champions in villages to guide adoption.
 - Enhancing mobile-based blockchain platforms that cater to low-income, rural users.
 - Supporting policy frameworks that encourage innovation in blockchain for inclusive finance.
 
+Since all major variables including blockchain awareness and usage, education, income, age, and urban-rural demographics show strong and statistically meaningful correlations with financial inclusion, we reject the null hypothesis (`H₀`). Thus, there is a significant positive impact of socio-economic and demographic factors, especially blockchain awareness and usage, on the level of financial inclusion in India. This validates the assumption that blockchain-driven approaches when combined with improvements in education, income, and digital infrastructure can meaningfully improve financial access, especially in rural areas.
+
 ---
 
 ## 8. Limitations & Future Research
 
-While this study offers important insights into the relationship between socio-economic variables, blockchain adoption, and financial inclusion, it is primarily based on secondary data and correlation analysis, which cannot establish direct causality. Future research should incorporate regression models, state- or district-level primary data collection in rural and semi-urban areas, and longitudinal studies capturing user engagement, trust-building, and sustained use.
+While this study offers important insights into the relationship between socio-economic variables, blockchain adoption, and financial inclusion, it is primarily based on secondary data. As a result, it does not allow for establishing direct causal relationships. The correlations identified suggest strong associations but cannot confirm whether one variable directly influences another.
+
+To enhance the robustness of these findings, future research should incorporate regression models to test for causality and better isolate the effects of individual variables. Additionally, primary data collection at the state or district level—especially in rural and semi-urban areas—would help validate the trends observed in this study and offer a more granular understanding of regional disparities. Longitudinal studies focused on blockchain adoption over time could also provide valuable insights into behavioural and social patterns, capturing the dynamics of user engagement, trust-building, and sustained use in underserved communities. Such efforts would deepen our understanding of how emerging technologies like blockchain can contribute to inclusive financial development in India.
 
 ---
 
@@ -224,29 +236,29 @@ While this study offers important insights into the relationship between socio-e
 2. Arun, T., & Kamath, R. (2015). Financial inclusion: Policies and practices. *IIMB Management Review*, 27, 267–287.
 3. Banerjee, M. M. (2016). "We routinely borrow to survive": Exploring the financial capability of income-poor people in India. *Social Work*, 61(4), 349–358.
 4. Bansal, S. (2014). Perspective of technology in achieving financial inclusion in rural India. *Procedia Economics and Finance*, 11, 472–480.
-5. Baruri, P. (2016). Blockchain powered financial inclusion. World Bank.
+5. Baruri, P. (2016). Blockchain powered financial inclusion. Retrieved from http://pubdocs.worldbank.org/en/710961476811913780/Session-5C-Pani-Baruri-Blockchain-Financial-Inclusion-Pani.pdf (Accessed 03 February 2022).
 6. Bhatt, E. (2006). *We are poor but so many: The story of self-employed women in India*. New Delhi: Oxford University Press.
-7. Census of India (2001). Area and population.
-8. Chand, R., Srivastava, S. K., & Singh, J. (2017). Changing structure of rural economy of India: Implications for employment and growth. NITI Aayog.
-9. Ehrbeck, T., Leijon, M., & Gaul, S. (2011). Myths and reality: Cost and profitability of microfinance.
+7. Census of India (2001). Area and population. Retrieved from http://censusindia.gov.in/Census_And_You/area_and_population.aspx (Accessed 7 February 2022).
+8. Chand, R., Srivastava, S. K., & Singh, J. (2017). Changing structure of rural economy of India implications for employment and growth. Retrieved from https://niti.gov.in/writereaddata/files/document_publication/Rural_Economy_DP_final.pdf (Accessed 7 February 2022).
+9. Ehrbeck, T., Leijon, M., & Gaul, S. (2011). Myths and reality: Cost and profitability of microfinance. Retrieved from https://www.themix.org/publications/microbanking-bulletin/2011/03/myths-and-reality-cost-and-profitability-microfinance (Accessed 01 February 2022).
 10. Gollakota, K. (2008). ICT use by businesses in rural India: The case of EID Parry's Indiagriline. *International Journal of Information Management*, 28(4), 336–341.
 11. Gupta, R., & Jain, K. (2014). Adoption of mobile telephony in rural India: An empirical study. *Decision Sciences*, 45(2), 281–307.
-12. Harjani, A. (2015). World sees massive drop in unbanked population: Report. CNBC.
-13. Huges, L., Dwivedi, Y. K., Misra, S. K., Rana, N. P., Raghavan, V., & Akella, V. (2019). Blockchain research, practice and policy: Applications, benefits, limitations, emerging research themes and research agenda. *International Journal of Information Management*, 49, 114–129.
+12. Harjani, A. (2015). World sees massive drop in unbanked population: Report. Retrieved from https://www.cnbc.com/2015/04/15/world-sees-massive-drop-in-unbanked-population-report.html (Accessed 7 February 2022).
+13. Huges, L., Dwivedi, Y. K., Misra, S. K., Rana, N. P., Raghavan, V., & Akella, V. (2019). Blockchain research, practice and policy: Applications, benefits, limitations, emerging research themes and research agenda. *International Journal of Information Management*, 49(December), 114–129. https://doi.org/10.1016/j.ijinfomgt.2019.02.005.
 14. Johns, G. (2006). The essential impact of context on organizational behavior. *Academy of Management Review*, 31(2), 386–408.
 15. Johns, G. (2017). Reflections on the 2016 decade award: Incorporating context in organizational research. *Academy of Management Review*, 42(4), 577–595.
-16. Kamble, S., Gunasekaran, A., & Arha, H. (2018). Understanding the blockchain technology adoption in supply chains—Indian context. *International Journal of Production Research*, 57(7), 1–25.
-17. Karjaluoto, H., Shaikh, A. A., Saarijarvi, H., & Saraniemi, S. (2018). How perceived value drives the use of mobile financial service apps. *International Journal of Information Management*.
-18. Lacity, M. C. (2018a). Enterprise blockchains: Eight sources of business value and the obstacles in their way.
+16. Kamble, S., Gunasekaran, A., & Arha, H. (2018). Understanding the blockchain technology adoption in supply chains-Indian context. *International Journal of Production Research*, 57(7), 1–25.
+17. Karjaluoto, H., Shaikh, A. A., Saarijarvi, H., & Saraniemi, S. (2018). How perceived value drives the use of mobile financial service apps. *International Journal of Information Management*. https://doi.org/10.1016/j.ijinfomgt.2018.08.014 (in press).
+18. Lacity, M. C. (2018a). Enterprise blockchains: Eight sources of business value and the obstacles in their way. Retrieved from https://walton.uark.edu/enterprise/downloads/blockchain/LacityBlockchainsExplained.pdf (Accessed 1 February 2022).
 19. Larios-Hernandez, G. J. (2017). Blockchain entrepreneurship opportunity in the practices of the unbanked. *Business Horizons*, 60, 865–874.
 20. Leong, C., Tan, B., Xiao, X., Tan, F. T. C., & Sun, T. (2017). Nurturing a FinTech ecosystem: The case of a youth microloan startup in China. *International Journal of Information Management*, 37(2), 92.
-21. Mukunthan, A. (2015). Rural India is far behind urban India in every indicator of progress. Factly.
-22. NAFIS (2017). *NABARD All India Rural Financial Inclusion Survey 2016-17*.
+21. Mukunthan, A. (2015). Rural India is far behind urban India in every indicator of progress. Retrieved from https://factly.in/rural-india-behind-urban-india-in-progress-indicators/ (Accessed 7 February 2022).
+22. NAFIS (2017). *NABARD All India Rural Financial Inclusion Survey 2016-17*. Retrieved from https://www.nabard.org/auth/writereaddata/tender/1608180417NABARD-Repo-16_Web_P.pdf (Accessed 31 January 2022).
 23. Nakamoto, S. (2008). Bitcoin: A peer-to-peer electronic cash system.
-24. O'Neal, S. (2018). Ahead of traditional banking: How Africa employs blockchain for financial inclusion. Cointelegraph.
+24. O'Neal, S. (2018). Ahead of traditional banking: How Africa employs blockchain for financial inclusion. Retrieved from https://cointelegraph.com/news/ahead-of-traditional-banking-how-africa-employs-blockchain-for-financial-inclusion (Accessed 03 February 2022).
 25. Pal, J. (2009). If the State provided free computer literacy, would it find takers? Evidence and proposals from Akshaya project in India. *Information Systems Frontiers*, 11(2), 105–116.
 26. Pare, G., Trudel, M.-C., Jaana, M., & Kitsiou, S. (2015). Synthesizing information systems knowledge: A typology of literature reviews. *Information & Management*, 52, 183–199.
-27. Queiroz, M. M., & Wamba, S. F. (2019). Blockchain adoption challenges in supply chain: An empirical investigation of the main drivers in India and the USA. *International Journal of Information Management*, 46, 70–82.
+27. Queiroz, M. M., & Wamba, S. F. (2019). Blockchain adoption challenges in supply chain: An empirical investigation of the main drivers in India and the USA. *International Journal of Information Management*, 46(June), 70–82.
 28. Rao, S. (2008). Social development in Indian rural communities: Adoption of telecentres. *International Journal of Information Management*, 28(6), 474–482.
 29. Risius, M., & Spohrer, K. (2017). A blockchain research framework. *Business & Information Systems Engineering*, 59(6), 385–409.
 30. Sen, G., & De, S. (2018). How much does having a bank account help the poor? *The Journal of Development Studies*, 54(9), 1551–1571.
@@ -256,4 +268,4 @@ While this study offers important insights into the relationship between socio-e
 34. Venkatesh, V., Sykes, T. A., & Venkatraman, S. (2014). Understanding e-Government portal use in rural India: Role of demographic and personality characteristics. *Information Systems Journal*, 24(3), 249–269.
 35. Venkatesh, V., Rai, A., Sykes, T. A., & Aljafari, R. (2016). Combating infant mortality in rural India: Evidence from a field study of eHealth kiosk implementations. *MIS Quarterly*, 40(2), 353–380.
 36. Venkatesh, V., Thong, J. Y. L., & Xu, X. (2016). Unified theory of acceptance and use of technology: A synthesis and the road ahead. *Journal of the Association for Information Systems*, 17(5), 328–376.
-37. World Bank (2017). *The Global Findex Database: The Unbanked*.
+37. World Bank (2017). The unbanked. Retrieved from https://globalfindex.worldbank.org/sites/globalfindex/files/chapters/2017%20Findex%20full%20report_chapter2.pdf (Accessed 7 February 2022).
