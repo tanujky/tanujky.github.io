@@ -1,0 +1,109 @@
+{
+  "asOfDate": "2026-12-15",
+  "author": {
+    "name": "Dr. Tanuj Kumar Yadav, Ph.D. (Commerce)",
+    "title": "Independent Derivatives Researcher & Options Trader",
+    "affiliation": "Alabbar School of Management, Raffles University, Neemrana (Ph.D., Dec 2026)"
+  },
+  "marketBenchmarks": {
+    "nifty50SpotClose": 25931.50,
+    "niftySpotReference": 25930.00,
+    "indiaVixClose": 14.97,
+    "indiaVixNormal": 15.00,
+    "indiaVixLow": 11.50,
+    "indiaVixEventSpike": 22.50,
+    "niftyLotSize": 65,
+    "niftyNotionalINR": 1685450.00,
+    "niftyNotionalLakhs": 16.85,
+    "bankNiftyLotSize": 30,
+    "riskFreeRate": 0.065,
+    "dividendYield": 0.012,
+    "expirySchedule": {
+      "weekly": "Every Tuesday (effective Sept 1, 2025 under NSE/FAOP/68589, NSE/FAOP/68685 & NSE/FAOP/68747)",
+      "monthlyQuarterly": "Last Tuesday of the contract month",
+      "lotSizeCircular": "NSE/FAOP/70616 (Oct 3, 2025; NIFTY 75->65, BANKNIFTY 35->30 effective Jan 2026 series)"
+    },
+    "statutoryCosts2026": {
+      "sttOptionsSellPct": 0.0015,
+      "nseTransactionChargePct": 0.0003553,
+      "gstPct": 0.18,
+      "discountBrokerageINR": 20.0
+    }
+  },
+  "citations": {
+    "seminalPapers": [
+      {
+        "key": "Black & Scholes, 1973",
+        "apa": "Black, F., & Scholes, M. (1973). The pricing of options and corporate liabilities. Journal of Political Economy, 81(3), 637–654."
+      },
+      {
+        "key": "Merton, 1973",
+        "apa": "Merton, R. C. (1973). Theory of rational option pricing. Bell Journal of Economics and Management Science, 4(1), 141–183."
+      },
+      {
+        "key": "Bakshi, Cao, & Chen, 1997",
+        "apa": "Bakshi, G., Cao, C., & Chen, Z. (1997). Empirical performance of alternative option pricing models. The Journal of Finance, 52(5), 2003–2049."
+      }
+    ],
+    "canonicalTextbooks": [
+      {
+        "key": "Hull, 2022",
+        "apa": "Hull, J. C. (2022). Options, futures, and other derivatives (11th ed.). Pearson."
+      },
+      {
+        "key": "Natenberg, 2014",
+        "apa": "Natenberg, S. (2014). Option volatility and pricing: Advanced trading strategies and techniques (2nd ed.). McGraw-Hill Education."
+      },
+      {
+        "key": "Sinclair, 2013",
+        "apa": "Sinclair, E. (2013). Volatility trading (2nd ed.). John Wiley & Sons."
+      },
+      {
+        "key": "Sinclair, 2020",
+        "apa": "Sinclair, E. (2020). Positional option trading: An advanced guide. John Wiley & Sons."
+      },
+      {
+        "key": "Taleb, 1997",
+        "apa": "Taleb, N. N. (1997). Dynamic hedging: Managing vanilla and exotic options. John Wiley & Sons."
+      },
+      {
+        "key": "McMillan, 2012",
+        "apa": "McMillan, L. G. (2012). Options as a strategic investment (5th ed.). New York Institute of Finance / Penguin."
+      }
+    ],
+    "indianEmpiricalAndRegulatory": [
+      {
+        "key": "Kakati, 2006",
+        "apa": "Kakati, R. P. (2006). Effectiveness of the Black-Scholes model for pricing options in Indian option market. ICFAI Journal of Derivatives Markets, 3, 7–21."
+      },
+      {
+        "key": "Misra, Kannan, & Misra, 2006",
+        "apa": "Misra, D., Kannan, R., & Misra, S. D. (2006). Implied volatility surfaces: A study of NSE NIFTY options. International Research Journal of Finance and Economics, 6, 7–23."
+      },
+      {
+        "key": "Tripathi & Gupta, 2010",
+        "apa": "Tripathi, V., & Gupta, S. (2010). Effectiveness of the skewness and kurtosis adjusted Black-Scholes model in pricing Nifty call options (SSRN Working Paper No. 1956071). SSRN Electronic Journal."
+      },
+      {
+        "key": "Pradeep Kumar & Saravanan, 2013",
+        "apa": "Pradeep Kumar, G., & Saravanan, S. (2013). Prediction of stock option prices using volatility (GARCH (1, 1)) adjusted Black Scholes option pricing model. Indian Journal of Finance, 7(9), 36–43."
+      },
+      {
+        "key": "NSE India, 2025a",
+        "apa": "National Stock Exchange of India. (2025a). Revision in expiry day of index and stock derivatives contracts (Circular Nos. NSE/FAOP/68589, NSE/FAOP/68685, & NSE/FAOP/68747). NSE Futures & Options Department."
+      },
+      {
+        "key": "NSE India, 2025b",
+        "apa": "National Stock Exchange of India. (2025b). Revision in market lot of index derivatives contracts (Circular No. NSE/FAOP/70616). NSE Futures & Options Department."
+      },
+      {
+        "key": "SEBI, 2024",
+        "apa": "Securities and Exchange Board of India. (2024). Analysis of profit and loss of individual traders dealing in equity futures and options (FY22–FY24). Department of Economic and Policy Analysis, SEBI."
+      },
+      {
+        "key": "SEBI, 2026",
+        "apa": "Securities and Exchange Board of India. (2026). Follow-up study on individual trader participation and profit and loss in the equity derivatives segment (FY25–FY26). SEBI."
+      }
+    ]
+  }
+}

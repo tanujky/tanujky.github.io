@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decoding Option Greeks in the Indian Derivatives Market: A Comprehensive Practitioner and Empirical Guide to First- and Second-Order Sensitivities on NSE — Dr. Tanuj Kumar Yadav</title>
+  <meta name="description" content="Full-length empirical and practitioner monograph on first- and second-order Option Greeks on NSE (65-unit Nifty lot, Tuesday expiry, India VIX crush, Vanna stress testing, 6 charts at 300 DPI, and APA 7th citations)." />
+  <meta name="author" content="Dr. Tanuj Kumar Yadav" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://tanujky.github.io/articles/decoding-option-greeks-indian-derivatives-market.html" />
+  <meta property="og:title" content="Decoding Option Greeks in the Indian Derivatives Market: A Comprehensive Practitioner and Empirical Guide to First- and Second-Order Sensitivities on NSE" />
+  <meta property="og:description" content="Full-length empirical and practitioner monograph on first- and second-order Option Greeks on NSE (65-unit Nifty lot, Tuesday expiry, India VIX crush, Vanna stress testing, 6 charts at 300 DPI, and APA 7th citations)." />
+  <meta property="og:image" content="https://tanujky.github.io/assets/articles/greeks/fig1_delta_gamma_strike_profiles.png" />
+  <link rel="canonical" href="https://tanujky.github.io/articles/decoding-option-greeks-indian-derivatives-market.html" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230A0A0A'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F4F3E6' font-family='sans-serif' font-weight='900' font-size='28'%3ETK%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <style>
+    .paper-shell { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    .paper-topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+      padding-bottom: 1rem; border-bottom: 1px solid var(--rule-hairline); margin-bottom: 1.8rem; font-size: 0.68rem;
+    }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700;
+      border: 1px solid var(--ink-black); padding: 0.34rem 0.72rem;
+    }
+    .back-link:hover { background: var(--ink-black); color: var(--bg-paper); }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .paper-kicker { font-size: 0.66rem; letter-spacing: 0.12em; font-weight: 700; color: var(--accent-market); margin-bottom: 0.55rem; }
+    .paper-title {
+      font-family: var(--font-display); font-size: clamp(2.0rem, 4.4vw, 3.05rem); line-height: 1.05;
+      letter-spacing: 0.015em; text-transform: uppercase; margin: 0 0 1rem 0;
+    }
+    .citation-strip {
+      border-top: 1px solid var(--ink-black); border-bottom: 1px solid var(--ink-black);
+      padding: 0.85rem 0; margin-bottom: 1.6rem; font-size: 0.76rem; line-height: 1.6;
+    }
+    .toc-strip {
+      border: 1px solid var(--ink-black); background: rgba(255,255,255,0.62);
+      padding: 0.85rem 1.1rem; margin-bottom: 1.6rem; font-family: var(--font-mono); font-size: 0.72rem;
+    }
+    .toc-strip strong { display: block; margin-bottom: 0.4rem; letter-spacing: 0.08em; }
+    .toc-links { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; }
+    .toc-links a { text-decoration: underline; text-underline-offset: 3px; }
+    .paper-prose { font-family: var(--font-sans); font-size: 0.99rem; line-height: 1.78; color: var(--ink-charcoal); }
+    .paper-prose p { margin: 0 0 1.1rem 0; }
+    .paper-prose h2 {
+      font-family: var(--font-display); font-size: 1.65rem; letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--ink-black); border-top: 1px solid var(--ink-black); padding-top: 1.25rem; margin: 2.1rem 0 0.8rem 0;
+    }
+    .paper-prose h3 { font-family: var(--font-mono); font-size: 0.93rem; color: var(--ink-black); margin: 1.4rem 0 0.5rem 0; text-transform: uppercase; letter-spacing: 0.03em; }
+    .paper-prose h4 { font-family: var(--font-sans); font-size: 0.97rem; font-weight: 700; color: var(--ink-black); margin: 1.1rem 0 0.4rem 0; }
+    .paper-prose ul, .paper-prose ol { margin: 0.35rem 0 1.2rem 0; padding-left: 1.35rem; }
+    .paper-prose li { margin-bottom: 0.45rem; }
+    .article-callout {
+      border: 1.5px solid var(--ink-black); background: rgba(255,255,255,0.68);
+      padding: 1.15rem 1.35rem; margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.7;
+    }
+    .callout-abstract { border-left: 4px solid #1D4ED8; background: rgba(239, 246, 255, 0.72); }
+    .callout-exec { border-left: 4px solid var(--accent-market); background: rgba(240, 253, 244, 0.75); }
+    .interactive-bsm-box { border-left: 4px solid var(--accent-amber); background: rgba(255, 251, 235, 0.85); }
+    .article-callout h3 { margin: 0 0 0.55rem 0; font-family: var(--font-mono); font-size: 0.86rem; color: var(--ink-black); }
+    .table-wrap { overflow-x: auto; margin: 1.2rem 0 1.7rem; border: 1.5px solid var(--ink-black); background: #fff; }
+    .data-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.74rem; }
+    .data-table th, .data-table td { border-bottom: 1px solid #D4D3C6; border-right: 1px solid #E5E4D8; padding: 0.52rem 0.68rem; text-align: left; vertical-align: top; }
+    .data-table th { background: var(--ink-black); color: var(--bg-paper); font-weight: 700; letter-spacing: 0.04em; }
+    .data-table tbody tr:hover td { background: #F5F5EB; }
+    .table-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      margin: 1.1rem 0 0.5rem; font-family: var(--font-mono); font-size: 0.7rem;
+    }
+    .ctrl-label { font-weight: 700; margin-right: 0.25rem; }
+    .greek-search {
+      margin-left: auto; border: 1px solid var(--ink-black); background: #fff;
+      padding: 0.32rem 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; min-width: 200px;
+    }
+    .bsm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
+    .bsm-lot-toggle { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .bsm-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; }
+    .bsm-inputs label { display: flex; flex-direction: column; gap: 0.25rem; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; }
+    .bsm-inputs input, .bsm-inputs select {
+      border: 1px solid var(--ink-black); background: #fff; padding: 0.4rem 0.55rem;
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600;
+    }
+    .chart-figure {
+      margin: 1.8rem 0; border: 1.5px solid var(--ink-black); background: #FAFAF5;
+      padding: 0.75rem; box-shadow: 5px 5px 0 var(--ink-black);
+    }
+    .chart-figure img { display: block; width: 100%; height: auto; }
+    .chart-figure figcaption {
+      color: var(--ink-charcoal); font-family: var(--font-serif); font-style: italic;
+      font-size: 0.86rem; padding: 0.55rem 0.4rem 0.15rem; border-top: 1px solid #D4D3C6; margin-top: 0.6rem;
+    }
+    .math-block {
+      background: rgba(255,255,255,0.75); border: 1px solid var(--ink-black);
+      padding: 0.78rem 1rem; text-align: center; font-family: var(--font-mono);
+      font-size: 0.92rem; margin: 1.15rem 0; overflow-x: auto;
+    }
+    code { background: rgba(10,10,10,0.06); padding: 0.1rem 0.32rem; font-family: var(--font-mono); font-size: 0.88em; }
+    @media print {
+      .paper-topbar, .paper-actions, .table-controls, .interactive-bsm-box, .toc-strip { display: none !important; }
+      .paper-shell { max-width: 100%; padding: 0; }
+      .chart-figure { box-shadow: none !important; break-inside: avoid; }
+      .table-wrap { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-mark">DR. TANUJ</a>
+      <nav class="site-nav" aria-label="Paper navigation">
+        <a href="../index.html#research">&larr; RESUME RESEARCH</a>
+        <a href="systematic-credit-spreads-nifty-banknifty.html">CREDIT SPREADS</a>
+        <a href="harvesting-indian-variance-risk-premium-90day-spreads.html">PAPER 01</a>
+        <a href="margin-shield-capital-efficiency-defined-risk-spreads.html">PAPER 02</a>
+        <a href="selling-time-without-losing-sleep-dynamic-adjustments.html">PAPER 03</a>
+        <a href="hidden-cost-of-over-automation-positional-psychology.html">PAPER 04</a>
+        <button type="button" class="nav-print-btn" onclick="window.print()">PRINT PAPER</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="dateline-bar">
+    <div class="container dateline-inner">
+      <div class="dateline-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>MONOGRAPH &bull; OPTION GREEKS ON NSE (65-UNIT NIFTY LOT &bull; TUESDAY EXPIRY) &bull; DEC 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="paper-shell">
+    <div class="paper-topbar">
+      <a href="../index.html#research" class="back-link">&larr; BACK TO RESUME</a>
+      <div class="paper-actions">
+        <a href="../assets/articles/docx/Decoding_Option_Greeks_Indian_Derivatives_Market.docx" download class="filter-pill">DOWNLOAD (.DOCX) &darr;</a>
+        <a href="https://github.com/tanujky/tanujky.github.io/blob/main/articles/decoding-option-greeks-indian-derivatives-market.md" target="_blank" rel="noopener noreferrer" class="filter-pill">GITHUB ARCHIVE (.MD) &#8599;</a>
+        <button type="button" class="filter-pill is-active" onclick="window.print()">PRINT / SAVE PDF</button>
+      </div>
+    </div>
+
+    <article>
+      <div class="paper-kicker">QUANTITATIVE DERIVATIVES MONOGRAPH &bull; FIRST- &amp; SECOND-ORDER SENSITIVITIES</div>
+      <h1 class="paper-title">Decoding Option Greeks in the Indian Derivatives Market: A Comprehensive Practitioner and Empirical Guide to First- and Second-Order Sensitivities on NSE</h1>
+      <div class="citation-strip">
+        <strong>AUTHOR:</strong> Dr. Tanuj Kumar Yadav, Ph.D. (Commerce) &bull; Independent Derivatives Researcher &amp; Options Trader<br />
+        <strong>MARKET BENCHMARK (DEC 2026):</strong> NIFTY 50 Spot 25,930 (Dec 14 Close: 25,931.50) &bull; India VIX 14.97% &bull; NIFTY Lot = 65 &bull; BANKNIFTY Lot = 30 &bull; r = 6.50%, q = 1.20%
+      </div>
+
+      <nav class="toc-strip" aria-label="Article Sections">
+        <strong>MONOGRAPH CONTENTS</strong>
+        <div class="toc-links">
+          <a href="#1-mathematical-microstructure-foundations-black-scholes-merton-on-nse">1. BSM &amp; NSE Microstructure</a>
+          <a href="#2-first-order-greeks-intuition-formulas-worked-nifty-examples-65-lot-size">2. First-Order Greeks</a>
+          <a href="#3-second-order-higher-order-greeks-the-hidden-risk-multipliers">3. Second-Order Greeks</a>
+          <a href="#4-comprehensive-master-reference-table-all-8-greeks">4. Master Reference Table</a>
+          <a href="#5-practical-strategy-lab-three-worked-indian-market-case-studies">5. Strategy Lab (3 Scenarios)</a>
+          <a href="#6-conclusion">6. Conclusion</a>
+          <a href="#references">7. APA References</a>
+        </div>
+      </nav>
+
+      <div class="paper-prose">
+        <section class="article-callout callout-abstract"><h3>Abstract</h3>
+<p>Option contracts on the National Stock Exchange of India (NSE) rank among the most actively traded equity derivatives globally, yet retail participation continues to suffer severe wealth erosion. Empirical disclosures by the Securities and Exchange Board of India (SEBI, 2024, 2026) document that roughly 88% to 93% of individual equity derivatives traders incur net losses, largely because market participants treat option premiums as monolithic directional lottery tickets rather than multi-dimensional risk bundles. This paper develops a rigorous, practitioner-oriented synthesis of first-order (Delta, Theta, Vega, Rho) and second-order (Gamma, Vanna, Charm, Vomma) option sensitivities tailored specifically to Indian index derivatives microstructure as of December 2026. Using the continuous-dividend Black-Scholes-Merton (BSM) framework calibrated to NSE&#x27;s revised 65-unit NIFTY 50 contract size, Tuesday weekly/monthly expiry calendar, $6.50\%$ domestic risk-free rate, and $1.20\%$ index dividend yield, we derive analytical Greek profiles across 7-day, 30-day, and 90-day maturities. Through six empirical visualizations and three worked Indian market case studies—covering a 90-day positional Bull Put Spread stress test, an RBI Monetary Policy Committee (MPC) implied volatility crush trap, and ₹10,00,000 portfolio-level Greek budgeting—this study demonstrates how systematic decomposition of directional, convexity, time-decay, and volatility exposures transforms speculative trading into disciplined quantitative risk engineering.</p>
+</section>
+<section class="article-callout callout-exec"><h3>Executive Summary</h3>
+<ul>
+<li><strong>From Price Prediction to Risk Decomposition:</strong> Option prices do not respond solely to where NIFTY 50 moves; they respond simultaneously to <em>how fast</em> it moves (Gamma), <em>how much time</em> elapses toward Tuesday close (Theta), <em>how implied volatility</em> reprices (Vega), and <em>how spot shocks interact with volatility spikes</em> (Vanna).</li>
+<li><strong>2026 NSE Structural Baseline:</strong> Following NSE Circular Nos. <code>NSE/FAOP/68589</code>, <code>NSE/FAOP/68685</code>, <code>NSE/FAOP/68747</code>, and <code>NSE/FAOP/70616</code> (NSE India, 2025a, 2025b), one NIFTY 50 lot controls 65 index units—a notional exposure of ₹16,85,450 (₹16.85 Lakh) at Spot 25,930—with all weekly, monthly, and quarterly contracts expiring on <strong>Tuesdays</strong>.</li>
+<li><strong>The Weekly Gamma-Theta Illusion:</strong> While 7-DTE ATM NIFTY puts exhibit high daily Theta burn (₹875/lot/day at 7 DTE, accelerating past ₹5,000/lot/day on expiry afternoon), they carry 3.67× the Gamma hazard of 90-DTE contracts ($7.40 \times 10^{-4}$ vs. $2.02 \times 10^{-4}$ per point), leaving short-dated sellers exposed to asymmetric tail losses during intraday reversals.</li>
+<li><strong>Event Volatility Crush:</strong> In Worked Scenario 2, an ATM 25,950 Call buyer accurately predicts a +150-point NIFTY rally after a major macro announcement yet loses <strong>−₹1,086 per lot (−8.08%)</strong> because 1-day Theta (−₹2,569) and an 8.5-point India VIX crush (−₹3,914) overwhelm Delta and Gamma gains (+₹5,397).</li>
+<li><strong>Cross-Greek Defense:</strong> In Worked Scenario 1, an 800-point NIFTY selloff combined with a 7-point VIX spike triggers <strong>Vanna expansion</strong>, nearly doubling the short 25,000 Put Delta from $-0.234$ to $-0.414$; converting the stressed spread into an Iron Condor restores near-zero portfolio Delta ($+0.58$ shares) and doubles daily Theta (+₹86.73/lot/day).</li>
+</ul>
+</section>
+<h2 id="1-mathematical-microstructure-foundations-black-scholes-merton-on-nse">1. Mathematical &amp; Microstructure Foundations: Black-Scholes-Merton on NSE</h2>
+<p>The intellectual architecture of modern option risk management originates in the seminal arbitrage-free pricing framework of Black and Scholes (1973), subsequently generalized by Merton (1973) to incorporate continuous dividend yields and stochastic boundary conditions. On the NSE, NIFTY 50 and BANKNIFTY index options are <strong>European-style, cash-settled</strong> contracts. Because holders cannot exercise index options prior to expiration, the continuous-dividend Black-Scholes-Merton (BSM) model provides the canonical analytical baseline for pricing and computing partial derivatives—commonly known as &quot;the Greeks&quot;—across Indian derivatives desks (Hull, 2022; Natenberg, 2014).</p>
+<h3>1.1 The Continuous-Dividend BSM Equations</h3>
+<p>Let $S$ denote the NIFTY 50 spot level, $K$ the strike price, $T$ the time to expiration expressed in calendar years ($\text{DTE}/365$), $r$ the continuously compounded domestic risk-free interest rate, $q$ the annualized index dividend yield, and $\sigma$ the annualized implied volatility (IV). Under geometric Brownian motion with constant volatility, the fair theoretical prices of a European Call ($C$) and Put ($P$) are given by:</p>
+<div class="math-block">$$C = S e^{-qT} N(d_1) - K e^{-rT} N(d_2)$$</div>
+<div class="math-block">$$P = K e^{-rT} N(-d_2) - S e^{-qT} N(-d_1)$$</div>
+<p>where $N(\cdot)$ denotes the standard normal cumulative distribution function, $n(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$ is the standard normal probability density function, and the standardized moneyness arguments $d_1$ and $d_2$ are defined as:</p>
+<div class="math-block">$$d_1 = \frac{\ln(S/K) + \left(r - q + \frac{1}{2}\sigma^2\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}$$</div>
+<p>For the December 2026 NSE market regime, we calibrate all baseline calculations to Spot $S = 25,930$ (reflecting the December 14, 2026 NIFTY 50 close of 25,931.50), India VIX $\sigma = 15.0\%$ (December 14 close: 14.97%), risk-free rate $r = 6.50\%$ (proxied by Reserve Bank of India 91-day Treasury bill yields), and NIFTY 50 continuous dividend yield $q = 1.20\%$. Notice that the net cost-of-carry $(r - q) = 5.30\%$ is substantially positive in India compared to zero- or low-rate Western regimes, meaning forward index levels ($F = S e^{(r-q)T}$) sit noticeably above spot prices on quarterly contracts—a structural detail that drives Call-Put pricing asymmetry and Rho materiality.</p>
+<h3>1.2 Why Indian Microstructure Diverges from Textbook BSM Assumptions</h3>
+<p>While textbook BSM assumes lognormal asset returns, frictionless continuous delta-hedging, and flat constant volatility across strikes, empirical literature on NSE index options consistently reveals systematic deviations (Bakshi et al., 1997; Taleb, 1997). Kakati (2006) documented pronounced moneyness and maturity pricing biases in Indian index and stock options, demonstrating that standard constant-volatility BSM underprices deep out-of-the-money (OTM) and in-the-money (ITM) contracts relative to at-the-money (ATM) options. Similarly, Misra, Kannan, and Misra (2006) mapped the NSE NIFTY implied volatility surface and established a persistent <strong>volatility skew</strong> (&quot;smirk&quot;) in which OTM puts trade at higher implied volatilities than equidistant OTM calls—driven by institutional portfolio insurance demand and retail put-skew hedging.</p>
+<p>Subsequent empirical studies further confirmed that Indian equity index returns exhibit fat tails (leptokurtosis) and negative skewness. Tripathi and Gupta (2010) showed that adjusting the BSM model for empirical skewness and kurtosis significantly reduces NIFTY call option pricing errors, while Pradeep Kumar and Saravanan (2013) demonstrated that feeding GARCH(1,1) conditional volatility forecasts into the BSM framework improves out-of-sample option valuation on NSE. Beyond distributional non-normality, three institutional features of the 2025–2026 NSE market directly reshape how option Greeks behave in live trading:</p>
+<ol>
+<li><strong>The Tuesday Weekly &amp; Monthly Expiry Reset:</strong> Effective September 1, 2025 (NSE India, 2025a), NSE shifted all NIFTY weekly, monthly, and quarterly expiries from Thursday to <strong>Tuesday</strong> (with holiday shifts moving expiry backward to Monday). Consequently, weekend calendar decay now spans Friday close to Monday open at 4-to-1 DTE rather than at the final expiry threshold, altering intraday Gamma and Theta compression patterns between Monday afternoon and Tuesday 15:30 IST.</li>
+<li><strong>Contract Size &amp; Transaction Tax Friction:</strong> Under Circular <code>NSE/FAOP/70616</code> (NSE India, 2025b), NIFTY 50 lot sizes were calibrated to <strong>65 units</strong> (₹16.85 Lakh notional at 25,930) and BANKNIFTY to <strong>30 units</strong>, alongside Union Budget 2026&#x27;s increase in Securities Transaction Tax (STT) on option sales to $0.15\%$ of premium. High notional contract sizes magnify rupee P&amp;L swings per Greek unit, penalizing unhedged weekly over-trading (SEBI, 2024, 2026).</li>
+<li><strong>Event-Driven India VIX Regimes:</strong> India VIX routinely compresses into a <strong>Low Regime (10%–13%)</strong> during quiet trending quarters, settles in a <strong>Normal Regime (13%–17%)</strong> around 15.0%, and spikes into an <strong>Elevated/Event Regime (21%–25%+)</strong> ahead of RBI MPC rate decisions, Union Budgets, or global macro shocks before collapsing violently post-event.</li>
+</ol>
+<h2 id="2-first-order-greeks-intuition-formulas-worked-nifty-examples-65-lot-size">2. First-Order Greeks: Intuition, Formulas &amp; Worked NIFTY Examples (65 Lot Size)</h2>
+<p>First-order Greeks measure the linear sensitivity of an option&#x27;s rupee value to an isolated unit change in one pricing input—spot price ($S$), time ($t$), implied volatility ($\sigma$), or interest rate ($r$)—holding all other parameters constant. Table 1 benchmarks exact BSM first- and second-order Greeks across eight NIFTY 50 strikes at 30 DTE ($S = 25,930, \sigma = 15.0\%$).</p>
+<div class="table-wrap"><table class="data-table" data-table-index="1">
+<thead><tr>
+<th>Strike ($K$)</th>
+<th>Call Price (₹)</th>
+<th>Call $\Delta$</th>
+<th>Put Price (₹)</th>
+<th>Put $\Delta$</th>
+<th>$\Gamma$ ($\times 10^{-4}$ / pt)</th>
+<th>Call $\Theta$ (₹/day)</th>
+<th>Put $\Theta$ (₹/day)</th>
+<th>Vega (₹/1% IV)</th>
+<th>Call $\rho$ (₹/1% $r$)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>24,800</strong></td>
+<td>1,305.81</td>
+<td>+0.876</td>
+<td>69.23</td>
+<td>−0.123</td>
+<td>1.826</td>
+<td>−6.85</td>
+<td>−3.31</td>
+<td>15.14</td>
+<td>+17.59</td>
+</tr>
+<tr>
+<td><strong>25,000</strong></td>
+<td>1,137.44</td>
+<td>+0.834</td>
+<td>99.79</td>
+<td>−0.165</td>
+<td>2.228</td>
+<td>−7.55</td>
+<td>−3.98</td>
+<td>18.47</td>
+<td>+16.83</td>
+</tr>
+<tr>
+<td><strong>25,300</strong></td>
+<td>903.33</td>
+<td>+0.756</td>
+<td>164.09</td>
+<td>−0.243</td>
+<td>2.808</td>
+<td>−8.50</td>
+<td>−4.87</td>
+<td>23.27</td>
+<td>+15.36</td>
+</tr>
+<tr>
+<td><strong>25,600</strong></td>
+<td>695.65</td>
+<td>+0.662</td>
+<td>254.81</td>
+<td>−0.337</td>
+<td>3.272</td>
+<td>−9.15</td>
+<td>−5.47</td>
+<td>27.12</td>
+<td>+13.54</td>
+</tr>
+<tr>
+<td><strong>25,950 (ATM)</strong></td>
+<td>491.48</td>
+<td>+0.541</td>
+<td>398.77</td>
+<td>−0.458</td>
+<td>3.555</td>
+<td>−9.32</td>
+<td>−5.57</td>
+<td>29.47</td>
+<td>+11.13</td>
+</tr>
+<tr>
+<td><strong>26,300</strong></td>
+<td>330.43</td>
+<td>+0.418</td>
+<td>585.86</td>
+<td>−0.581</td>
+<td>3.499</td>
+<td>−8.76</td>
+<td>−4.96</td>
+<td>29.00</td>
+<td>+8.63</td>
+</tr>
+<tr>
+<td><strong>26,600</strong></td>
+<td>225.48</td>
+<td>+0.319</td>
+<td>779.31</td>
+<td>−0.680</td>
+<td>3.200</td>
+<td>−7.79</td>
+<td>−3.93</td>
+<td>26.52</td>
+<td>+6.61</td>
+</tr>
+<tr>
+<td><strong>27,000</strong></td>
+<td>127.20</td>
+<td>+0.207</td>
+<td>1,078.90</td>
+<td>−0.792</td>
+<td>2.559</td>
+<td>−6.06</td>
+<td>−2.13</td>
+<td>21.21</td>
+<td>+4.30</td>
+</tr>
+</tbody></table></div>
+<p><em>Table 1: Complete BSM Greek Matrix for 30-DTE NIFTY 50 Options ($S = 25,930$, $\sigma = 15.0\%$, $r = 6.50\%$, $q = 1.20\%$). Per-lot rupee values multiply per-unit figures by 65.</em></p>
+<h3>2.1 Delta ($\Delta$): Directional Sensitivity, Hedge Ratio &amp; Probability Misconceptions</h3>
+<p><strong>Definition &amp; Formula:</strong> Delta ($\Delta = \partial V / \partial S$) measures the rate of change of an option&#x27;s theoretical value with respect to a 1-point change in the NIFTY 50 index:</p>
+<div class="math-block">$$\Delta_{\text{Call}} = e^{-qT} N(d_1) \in (0, e^{-qT}), \qquad \Delta_{\text{Put}} = e^{-qT}\left[N(d_1) - 1\right] \in (-e^{-qT}, 0)$$</div>
+<p>Because Delta is the slope of the option pricing curve with respect to spot, it serves three distinct roles on an institutional desk: (1) <strong>directional equivalence</strong> (how many index units of NIFTY futures the option behaves like), (2) the <strong>dynamic hedge ratio</strong> (how many units of the underlying must be bought or sold to create an instantaneously delta-neutral book), and (3) a rough—though systematically biased—proxy for the probability of expiring in the money (Natenberg, 2014; Sinclair, 2020).</p>
+<p><strong>The $N(d_1)$ vs. $N(d_2)$ Misconception:</strong> Retail traders routinely treat $|\Delta|$ as the exact probability that an option will expire ITM. Mathematically, under the risk-neutral measure, the probability of a Call finishing ITM is $N(d_2)$ (and $N(-d_2)$ for a Put), not $e^{-qT} N(d_1)$. Because $d_1 = d_2 + \sigma\sqrt{T}$, $|\Delta|$ systematically exceeds $N(d_2)$ for Calls and diverges from $N(-d_2)$ for Puts, especially at longer maturities or higher volatility. For example, at 90 DTE ($S = 25,930$, $\sigma = 15.0\%$), the ATM 25,950 Call has $\Delta = +0.578$ ($57.8\%$) while its risk-neutral ITM probability $N(d_2)$ is $0.551$ ($55.1\%$). For the 24,750 Put (20-Delta strike at 90 DTE), $|\Delta| = 0.200$ whereas $N(-d_2) = 0.223$—a 2.3 percentage-point discrepancy driven by positive drift $(r - q - \frac{1}{2}\sigma^2)$ and the leverage term $\sigma\sqrt{T}$.</p>
+<p><strong>Worked NIFTY Example (65 Lot Size) &amp; Strike Selection:</strong> Credit spread practitioners commonly target <strong>16- to 22-Delta</strong> short strikes because this zone balances meaningful premium collection against an approximate 78%–84% out-of-the-money expiration profile (McMillan, 2012; Sinclair, 2020). At 30 DTE, the 25,000 PE ($\Delta = -0.165$) sells for ₹99.79/unit (₹6,486 per 65-unit lot), while the 25,150 PE ($\Delta = -0.202$) sells for ₹128.92/unit (₹8,380/lot). If a trader sells 1 lot of the 25,000 PE and buys 1 lot of the 24,500 PE ($\Delta \approx -0.075$) for protection, the net position Delta is $+0.165 - 0.075 = +0.090$ per unit, or $+5.85$ NIFTY shares ($0.090 \times 65$). A +100-point NIFTY rally adds approximately $+₹585$ purely from first-order Delta. To neutralize a portfolio running $+32.5$ NIFTY Deltas (equivalent to half a NIFTY futures lot), a desk can either sell 1 lot of an ATM 25,950 Call ($\Delta = +0.541 \times 65 = +35.17$ Deltas) or adjust via spread wings until net portfolio Delta returns within $\pm 5$ shares.</p>
+<figure class="chart-figure"><img src="../assets/articles/greeks/fig1_delta_gamma_strike_profiles.png" alt="Figure 1: NIFTY 50 Call Delta and Gamma Strike Profiles Across Maturities" loading="lazy" /><figcaption>Figure 1: NIFTY 50 Call Delta and Gamma Strike Profiles Across Maturities</figcaption></figure>
+<p>As illustrated in <strong>Figure 1 (Panel A)</strong>, the Delta curve transitions sharply from $0$ to $1$ around Spot 25,930 for 7-DTE contracts, creating a near-binary step function. Conversely, the 90-DTE Delta curve slopes gently across strikes from 24,000 to 28,000, explaining why quarterly options retain substantial directional sensitivity far outside the immediate weekly trading range.</p>
+<h3>2.2 Theta ($\Theta$): Non-Linear Time Decay &amp; Tuesday Expiry Acceleration</h3>
+<p><strong>Definition &amp; Formula:</strong> Theta ($\Theta = \partial V / \partial t = -\partial V / \partial T$) measures the daily erosion of an option&#x27;s extrinsic value as one calendar day passes, assuming spot and implied volatility remain unchanged:</p>
+<div class="math-block">$$\Theta_{\text{Call}} = -\frac{S e^{-qT} n(d_1)\sigma}{2\sqrt{T}} - r K e^{-rT} N(d_2) + q S e^{-qT} N(d_1)$$</div>
+<div class="math-block">$$\Theta_{\text{Put}} = -\frac{S e^{-qT} n(d_1)\sigma}{2\sqrt{T}} + r K e^{-rT} N(-d_2) - q S e^{-qT} N(-d_1)$$</div>
+<p>Dividing annualized $\Theta$ by 365 yields the daily rupee decay per unit. Notice two crucial mathematical properties: first, the dominant volatility-decay term is proportional to $-1/\sqrt{T}$, meaning <strong>time decay is violently non-linear</strong>. Second, because India&#x27;s risk-free rate ($r = 6.50\%$) exceeds the dividend yield ($q = 1.20\%$), the carry term $+r K e^{-rT} N(-d_2)$ reduces the daily Theta of NIFTY Puts relative to equidistant Calls! At 30 DTE ATM (25,950), the Call decays at <strong>−₹9.32/unit/day</strong> (−₹606/lot/day), whereas the Put decays at <strong>−₹5.57/unit/day</strong> (−₹362/lot/day) because forward-discounted interest carry offsets part of the put&#x27;s volatility burn (Hull, 2022).</p>
+<div class="table-wrap"><table class="data-table" data-table-index="2">
+<thead><tr>
+<th>Metric (1 Lot = 65 Units, Spot 25,930, IV 15.0%)</th>
+<th>7-DTE (Weekly)</th>
+<th>30-DTE (Monthly)</th>
+<th>90-DTE (Quarterly)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>ATM 25,950 Call Price / Lot</strong></td>
+<td>₹14,170</td>
+<td>₹31,946</td>
+<td>₹60,563</td>
+</tr>
+<tr>
+<td><strong>ATM 25,950 Call Daily Theta ($\Theta$)</strong></td>
+<td><strong>−₹1,119 / day</strong></td>
+<td><strong>−₹606 / day</strong></td>
+<td><strong>−₹403 / day</strong></td>
+</tr>
+<tr>
+<td><strong>ATM 25,950 Put Daily Theta ($\Theta$)</strong></td>
+<td><strong>−₹875 / day</strong></td>
+<td><strong>−₹362 / day</strong></td>
+<td><strong>−₹162 / day</strong></td>
+</tr>
+<tr>
+<td><strong>ATM Gamma ($\Gamma \times 10^{-4}$ / pt)</strong></td>
+<td><strong>7.40</strong></td>
+<td><strong>3.55</strong></td>
+<td><strong>2.02</strong></td>
+</tr>
+<tr>
+<td><strong>ATM Vega ($\mathcal{V}$ per +1% IV / Lot)</strong></td>
+<td><strong>₹931</strong></td>
+<td><strong>₹1,915</strong></td>
+<td><strong>₹3,262</strong></td>
+</tr>
+<tr>
+<td><strong>ATM Call Rho ($\rho$ per +1% $r$ / Lot)</strong></td>
+<td><strong>+₹162</strong></td>
+<td><strong>+₹724</strong></td>
+<td><strong>+₹2,255</strong></td>
+</tr>
+<tr>
+<td><strong>20-Delta Put Strike ($K_{20\Delta}$)</strong></td>
+<td>25,500 PE</td>
+<td>25,150 PE</td>
+<td>24,750 PE</td>
+</tr>
+<tr>
+<td><strong>20-Delta Put Credit / Lot</strong></td>
+<td>₹3,788</td>
+<td>₹8,380</td>
+<td>₹14,579</td>
+</tr>
+<tr>
+<td><strong>20-Delta Put Daily Theta ($\Theta$)</strong></td>
+<td>−₹638 / day</td>
+<td>−₹289 / day</td>
+<td>−₹144 / day</td>
+</tr>
+</tbody></table></div>
+<p><em>Table 2: Comparative Greek Term Structure Across Weekly (7-DTE), Monthly (30-DTE), and Quarterly (90-DTE) NIFTY 50 Contracts (65-Unit Lot).</em></p>
+<p><strong>Weekend Decay &amp; NSE&#x27;s Tuesday Expiry Dynamics:</strong> Market makers do not hand out free &quot;weekend theta&quot; on Friday at 15:30 IST. Because trading desks measure time in trading-day variance ($252$ sessions) rather than naive calendar clocks, NSE implied volatilities typically soften on Friday afternoons to price in two non-trading weekend days, only to re-inflate slightly on Monday morning if global cues gap (Natenberg, 2014; Sinclair, 2013). Under NSE&#x27;s post-September 2025 <strong>Tuesday expiry</strong> schedule, the 7-day cycle sees weekend decay absorbed between 4 DTE (Friday) and 1 DTE (Monday), leaving Tuesday morning as a pure intraday Gamma-Theta battleground. As shown in <strong>Figure 2</strong>, an ATM 25,950 Put retains $85.8\%$ of its 90-day time value at 60 DTE, $64.8\%$ at 30 DTE, and $34.4\%$ at 7 DTE—before plunging over the final 72 hours where ATM Theta burn exceeds <strong>₹5,000/lot/day</strong> on Tuesday afternoon while deep OTM puts drop toward zero decay.</p>
+<figure class="chart-figure"><img src="../assets/articles/greeks/fig2_theta_decay_tuesday_expiry.png" alt="Figure 2: Non-Linear Theta Erosion and Tuesday Expiry Acceleration" loading="lazy" /><figcaption>Figure 2: Non-Linear Theta Erosion and Tuesday Expiry Acceleration</figcaption></figure>
+<h3>2.3 Vega ($\mathcal{V}$): Volatility Term Structure &amp; India VIX Crush</h3>
+<p><strong>Definition &amp; Formula:</strong> Vega ($\mathcal{V} = \partial V / \partial \sigma$) measures sensitivity to a 1-percentage-point ($0.01$) change in annualized implied volatility and is identical for Calls and Puts at the same strike and expiry:</p>
+<div class="math-block">$$\mathcal{V}_{1\%} = 0.01 \cdot S e^{-qT} n(d_1)\sqrt{T}$$</div>
+<p>Crucially, while Theta scales inversely with $\sqrt{T}$, <strong>Vega scales directly with $\sqrt{T}$</strong>. Consequently, long-dated contracts carry substantially larger absolute Vega than weeklies. From Table 2, a +1% surge in India VIX adds <strong>₹3,262/lot</strong> to a 90-DTE ATM NIFTY option, <strong>₹1,915/lot</strong> to a 30-DTE option, and only <strong>₹931/lot</strong> to a 7-DTE option. Why do 90-day credit spreads carry higher net Vega than 7-day spreads? Because even after hedging with a further OTM wing, the short leg near 20-Delta has markedly higher $n(d_1)$ than the protective wing, leaving a 90-DTE 25,000/24,200 Bull Put Spread with net Vega of <strong>−₹894 per +1% IV jump</strong>.</p>
+<p><strong>India VIX Crush Mechanics:</strong> Ahead of scheduled binary events—such as RBI Monetary Policy Committee (MPC) announcements, Union Budget speeches, or general election results—implied volatility on near-term NIFTY expiries swells from a normal 14.5%–15.0% baseline toward 21%–25% as institutional hedgers bid up protection. The moment uncertainty resolves, market makers pull bids and IV collapses instantaneously back toward 13%–14%, a phenomenon termed <strong>IV Crush</strong>. Even when a trader correctly forecasts the post-event index direction, negative Vega P&amp;L from collapsing IV frequently erases directional Delta gains (<strong>Figure 3</strong>, fully quantified in Scenario 2).</p>
+<figure class="chart-figure"><img src="../assets/articles/greeks/fig3_vega_term_structure_iv_crush.png" alt="Figure 3: Vega Term Structure and RBI Policy / Budget Day India VIX Crush Trap" loading="lazy" /><figcaption>Figure 3: Vega Term Structure and RBI Policy / Budget Day India VIX Crush Trap</figcaption></figure>
+<h3>2.4 Rho ($\rho$): Interest Rate Sensitivity During RBI Cycles</h3>
+<p><strong>Definition &amp; Formula:</strong> Rho ($\rho = \partial V / \partial r$) measures option price sensitivity to a 1-percentage-point ($100$ bps) shift in the domestic risk-free interest rate:</p>
+<div class="math-block">$$\rho_{\text{Call}, 1\%} = 0.01 \cdot K T e^{-rT} N(d_2), \qquad \rho_{\text{Put}, 1\%} = -0.01 \cdot K T e^{-rT} N(-d_2)$$</div>
+<p>Because Rho scales linearly with time to expiry $T$, it is economically trivial on 7-DTE weekly trades: a 25 bps RBI repo cut alters a weekly ATM Call by just ₹40 per lot. However, on <strong>90-day and 180-day quarterly NIFTY spreads</strong>, Rho becomes measurable. At 90 DTE, an ATM 25,950 Call carries $\rho = +₹2,255/\text{lot}$ per 1% rate move (Put: $-₹1,838/\text{lot}$), and our 90-day 25,000/24,200 Bull Put Spread carries net $\rho = +₹499/\text{lot}$ per 1% rate hike. When the RBI shifts between tightening and easing cycles, quarterly option sellers effectively run embedded forward carry exposure that tilts synthetic forwards and widens Call-Put price parity differentials (Hull, 2022).</p>
+<h2 id="3-second-order-higher-order-greeks-the-hidden-risk-multipliers">3. Second-Order &amp; Higher-Order Greeks: The Hidden Risk Multipliers</h2>
+<p>First-order Greeks assume linear stability—an assumption that breaks down violently during NSE gap openings and volatility shocks. Second-order Greeks quantify <em>curvature</em> and <em>cross-variable interaction</em>, explaining why static first-order hedges routinely fail under stress (Taleb, 1997; Sinclair, 2013).</p>
+<h3>3.1 Gamma ($\Gamma$): Delta Acceleration &amp; The Tuesday Expiry ATM Cliff</h3>
+<p><strong>Definition &amp; Formula:</strong> Gamma ($\Gamma = \partial^2 V / \partial S^2 = \partial \Delta / \partial S$) measures the rate of change of Delta for a 1-point move in NIFTY 50 and is positive for all long options and negative for all short options:</p>
+<div class="math-block">$$\Gamma = \frac{e^{-qT} n(d_1)}{S \sigma \sqrt{T}}$$</div>
+<p>Using a second-order Taylor expansion, the spot-driven P&amp;L of a delta-neutral portfolio is approximated by $\Delta\text{P\&amp;L}_{\text{Spot}} \approx \Delta \cdot \Delta S + \frac{1}{2}\Gamma (\Delta S)^2$. Because $\Gamma \propto 1/\sqrt{T}$ and $n(d_1)$ peaks at the money, <strong>short-dated ATM options experience explosive Gamma acceleration</strong>. At 7 DTE, ATM Gamma reaches $7.40 \times 10^{-4}$ per point—meaning a 200-point NIFTY drop transforms a $-0.491$ short Put Delta into roughly $-0.639$ before higher-order terms even engage, turning a modest directional exposure into a runaway loss.</p>
+<p>As <strong>Figure 6</strong> illustrates, comparing the Gamma-to-Theta efficiency ratio across expiries exposes a critical structural truth. In Panel A, an ATM 25,950 Straddle earns ₹2.07 of daily Theta per $10^{-4}$ unit of Gamma at 7 DTE versus ₹2.15 at 90 DTE, while an OTM 25,000/26,900 Strangle achieves higher Theta efficiency across all maturities. More importantly, Panel B plots the <strong>daily Gamma breakeven move</strong> $\Delta S_{\text{BE}} = \sqrt{2|\Theta_{\text{day}}| / \Gamma}$—the intraday NIFTY swing required to wipe out one full day of Theta rent. At 15% VIX, the calendar-day $1\sigma$ move is ~204 points, whereas a trading-day ($1/\sqrt{252}$) $1\sigma$ move is ~245 points. Because the ATM straddle&#x27;s daily breakeven sits tightly near 204–208 points, weekly ATM short-gamma sellers live on a razor&#x27;s edge: any normal trading-day $1\sigma$ swing (245 points) exceeds their daily Theta cushion!</p>
+<figure class="chart-figure"><img src="../assets/articles/greeks/fig6_gamma_theta_efficiency_ratio.png" alt="Figure 6: Gamma-to-Theta Efficiency Ratio Across Weekly, Monthly &amp; Quarterly Expiries" loading="lazy" /><figcaption>Figure 6: Gamma-to-Theta Efficiency Ratio Across Weekly, Monthly &amp; Quarterly Expiries</figcaption></figure>
+<h3>3.2 Vanna ($\partial \Delta / \partial \sigma$): The Spot-Drop + VIX-Spike Double Whammy</h3>
+<p><strong>Definition &amp; Formula:</strong> Vanna ($\text{Vanna} = \partial \Delta / \partial \sigma = \partial \mathcal{V} / \partial S$) is a cross-partial derivative measuring how much an option&#x27;s Delta shifts when implied volatility changes by 1% (and equivalently, how Vega shifts as Spot moves):</p>
+<div class="math-block">$$\text{Vanna}_{1\%} = -0.01 \cdot e^{-qT} n(d_1) \frac{d_2}{\sigma}$$</div>
+<p>In Indian equity markets, spot returns and India VIX exhibit strong negative correlation ($\rho_{S,\sigma} \approx -0.65$ to $-0.80$ during selloffs). Look closely at the sign of Vanna for an OTM Put ($K &lt; S$, where $d_2 &gt; 0$): <strong>Vanna is negative</strong> ($\text{Vanna}_{1\%} = -0.0148$ for a 30-DTE 20-Delta Put). Because Put Delta is itself negative ($\Delta_P &lt; 0$), a rise in India VIX ($\Delta \sigma &gt; 0$) causes Put Delta to become <em>more negative</em> ($\Delta_P$ expands in magnitude), even if NIFTY spot stays completely flat! When NIFTY drops simultaneously, <strong>Gamma and Vanna act in the same destructive direction for short put sellers</strong>: Gamma pushes the Put closer to the money, while Vanna stretches the Put&#x27;s probability distribution outward, inflating short Put Delta much faster than first-order Delta or Gamma alone predicts.</p>
+<p><strong>Figure 4</strong> visualizes this exact Vanna stress surface for a 60-DTE 25,000 Put. At Spot 25,900 and VIX 15%, the 25,000 Put carries a benign <strong>22.5Δ</strong>. If NIFTY drops 800 points to 25,100 while VIX remains flat at 15%, Put Delta climbs to <strong>40.5Δ</strong>. If VIX simultaneously spikes to 21%, Vanna pushes Put Delta further to <strong>42.3Δ</strong>—and for further OTM strikes like 24,500 PE, the relative Delta expansion exceeds 2× to 3×, triggering sudden SPAN + Exposure margin hikes across NSE clearing accounts.</p>
+<figure class="chart-figure"><img src="../assets/articles/greeks/fig4_vanna_surface_nifty_stress.png" alt="Figure 4: Vanna Risk Surface Showing OTM Put Delta Expansion Under Spot Drop &amp; VIX Spike" loading="lazy" /><figcaption>Figure 4: Vanna Risk Surface Showing OTM Put Delta Expansion Under Spot Drop &amp; VIX Spike</figcaption></figure>
+<h3>3.3 Charm ($\partial \Delta / \partial t$) &amp; Vomma ($\partial \mathcal{V} / \partial \sigma$)</h3>
+<ul>
+<li><strong>Charm (Delta Decay, $\partial \Delta / \partial t$):</strong> Charm measures how Delta drifts solely from the passage of calendar time. For OTM options ($d_2 &gt; 0$ for OTM Puts, $d_2 &lt; 0$ for OTM Calls), time decay pulls $|\Delta|$ toward $0$ (positive Charm for OTM Puts, negative Charm for OTM Calls), whereas ITM options drift toward $|\Delta| \to 1$. For a 7-DTE 20-Delta 25,500 Put, $\text{Charm} = +0.0146/\text{day}$, meaning every calm day that passes shaves $1.46$ Deltas off the put automatically—accelerating sharply on Monday and Tuesday into expiration.</li>
+<li><strong>Vomma / Volga ($\partial \mathcal{V} / \partial \sigma = \partial^2 V / \partial \sigma^2$):</strong> Vomma measures volatility convexity—the sensitivity of Vega to changes in implied volatility:</li>
+</ul>
+<div class="math-block">$$\text{Vomma} = \mathcal{V} \frac{d_1 d_2}{\sigma}$$</div>
+<p>Near the money ($d_1 d_2 \approx 0$), Vomma is tiny ($0.013$ at 30-DTE ATM), meaning ATM Vega is nearly linear. In the OTM wings ($|d_1|, |d_2| &gt; 1$), Vomma becomes strongly positive ($+1.11$ at 25,000 PE; $+2.30$ at 90-DTE 24,200 PE). Consequently, during market panics when India VIX explodes from 15% to 25%, <strong>short OTM wings gain Vega rapidly</strong>—meaning an unhedged short strangle loses progressively <em>more</em> rupees per additional 1% VIX spike, whereas a defined-risk Credit Spread offsets part of this Vomma explosion via its long protective wing!</p>
+<h2 id="4-comprehensive-master-reference-table-all-8-greeks">4. Comprehensive Master Reference Table (All 8 Greeks)</h2>
+<p>Table 3 consolidates mathematical definitions, trader intuition, directional signs, peak regions, practical workflows, and NSE-specific traps across all eight first- and second-order Greeks.</p>
+<div class="table-controls" id="master-greek-controls"><span class="ctrl-label">INTERACTIVE GREEK FILTER:</span><button type="button" class="filter-pill is-active" data-greek-group="all">ALL 8 GREEKS</button><button type="button" class="filter-pill" data-greek-group="first">FIRST-ORDER (Δ, Θ, V, ρ)</button><button type="button" class="filter-pill" data-greek-group="second">SECOND-ORDER (Γ, VANNA, CHARM, VOMMA)</button><input type="search" id="greek-search-input" class="greek-search" placeholder="Search Greek or NSE trap..." aria-label="Search Master Reference Table" /></div>
+<div class="table-wrap"><table class="data-table interactive-table" data-table-index="3">
+<thead><tr>
+<th>Greek &amp; Symbol</th>
+<th>Mathematical Definition</th>
+<th>What It Tells You</th>
+<th>Long vs. Short Sign (Call / Put)</th>
+<th>Where It Peaks</th>
+<th>How Traders Use It</th>
+<th>NSE-Specific Trap</th>
+</tr></thead><tbody>
+<tr data-greek-group="first">
+<td><strong>Delta ($\Delta$)</strong></td>
+<td>$\frac{\partial V}{\partial S}$</td>
+<td>Rupee change per 1-pt NIFTY move; dynamic hedge ratio</td>
+<td><strong>Long:</strong> Call $+$, Put $-$<br /><strong>Short:</strong> Call $-$, Put $+$</td>
+<td>Deep ITM ($\to \pm 1$); steepest slope ATM</td>
+<td>Strike selection (16–22$\Delta$ spreads); portfolio delta neutralization</td>
+<td>Treating $</td>
+<td>\Delta</td>
+<td>$ as exact expiry probability instead of $N(d_2)$; ignoring futures basis</td>
+</tr>
+<tr data-greek-group="first">
+<td><strong>Theta ($\Theta$)</strong></td>
+<td>$\frac{\partial V}{\partial t} = -\frac{\partial V}{\partial T}$</td>
+<td>Daily extrinsic value burn from 1 calendar day passing</td>
+<td><strong>Long:</strong> Usually $-$<br /><strong>Short:</strong> Usually $+$</td>
+<td>ATM options in final 7 DTE (Tuesday expiry cliff)</td>
+<td>Sizing daily rent yield; targeting 45–21 DTE decay sweet spot</td>
+<td>Chasing Tuesday expiry ATM Theta while ignoring explosive Gamma &amp; 0.15% STT churn</td>
+</tr>
+<tr data-greek-group="first">
+<td><strong>Vega ($\mathcal{V}$)</strong></td>
+<td>$\frac{\partial V}{\partial \sigma}$</td>
+<td>Rupee change per +1% jump in annualized IV (India VIX)</td>
+<td><strong>Long:</strong> $+$ (Call &amp; Put)<br /><strong>Short:</strong> $-$ (Call &amp; Put)</td>
+<td>ATM strikes; scales with $\sqrt{T}$ (highest at 90+ DTE)</td>
+<td>Trading Variance Risk Premium (VRP); avoiding long options pre-event</td>
+<td>Buying ATM calls before RBI MPC / Budget and losing on post-event IV Crush</td>
+</tr>
+<tr data-greek-group="first">
+<td><strong>Rho ($\rho$)</strong></td>
+<td>$\frac{\partial V}{\partial r}$</td>
+<td>Rupee change per +1% shift in 91-day T-bill / RBI rate</td>
+<td><strong>Long:</strong> Call $+$, Put $-$<br /><strong>Short:</strong> Call $-$, Put $+$</td>
+<td>Deep ITM &amp; long-dated (90–180 DTE) contracts</td>
+<td>Pricing synthetic forwards &amp; quarterly box/credit spreads</td>
+<td>Ignoring $r-q = 5.30\%$ carry on 90-DTE puts (which lowers Put $\Theta$ vs. Call $\Theta$)</td>
+</tr>
+<tr data-greek-group="second">
+<td><strong>Gamma ($\Gamma$)</strong></td>
+<td>$\frac{\partial^2 V}{\partial S^2} = \frac{\partial \Delta}{\partial S}$</td>
+<td>Speed at which Delta accelerates per 1-pt NIFTY move</td>
+<td><strong>Long:</strong> $+$ (Call &amp; Put)<br /><strong>Short:</strong> $-$ (Call &amp; Put)</td>
+<td>ATM strikes near expiration ($\propto 1/\sqrt{T}$)</td>
+<td>Monitoring convexity hazard via $\</td>
+<td>\Theta\</td>
+<td>/\Gamma$ efficiency ratio</td>
+<td>Selling 0–2 DTE Tuesday ATM straddles where 245-pt daily $1\sigma$ moves wipe out Theta</td>
+</tr>
+<tr data-greek-group="second">
+<td><strong>Vanna</strong></td>
+<td>$\frac{\partial \Delta}{\partial \sigma} = \frac{\partial \mathcal{V}}{\partial S}$</td>
+<td>Shift in Delta per +1% VIX rise (and Vega shift per spot move)</td>
+<td>Put Vanna: $-$ (Long), $+$ (Short) when $K &lt; S$</td>
+<td>OTM strikes ($d_1 d_2 \neq 0$, roughly 15–30$\Delta$ wings)</td>
+<td>Stress-testing short put spreads against spot drops + VIX spikes</td>
+<td>Underestimating margin spikes when NIFTY falls 3% and VIX jumps 6 pts simultaneously</td>
+</tr>
+<tr data-greek-group="second">
+<td><strong>Charm</strong></td>
+<td>$\frac{\partial \Delta}{\partial t} = -\frac{\partial \Delta}{\partial T}$</td>
+<td>Automatic daily Delta drift from time passage alone</td>
+<td>OTM Puts: $+$ (drifts $\to 0$); ITM options drift $\to \pm 1$</td>
+<td>Near-expiry OTM &amp; near-ATM options (Monday–Tuesday)</td>
+<td>Anticipating natural delta relief over weekends / calm sessions</td>
+<td>Assuming a short OTM spread near pin risk stays safe on Tuesday afternoon when Charm reverses</td>
+</tr>
+<tr data-greek-group="second">
+<td><strong>Vomma (Volga)</strong></td>
+<td>$\frac{\partial \mathcal{V}}{\partial \sigma} = \frac{\partial^2 V}{\partial \sigma^2}$</td>
+<td>Convexity of Vega—how fast Vega grows as VIX spikes</td>
+<td><strong>Long:</strong> $+$ in wings<br /><strong>Short:</strong> $-$ in wings</td>
+<td>Far OTM wings ($d_1 d_2 &gt; 0$, 5–20$\Delta$ strikes)</td>
+<td>Buying cheap OTM wings to cap tail-volatility acceleration</td>
+<td>Selling naked 10$\Delta$ strangles where rising VIX inflates Vega loss exponentially</td>
+</tr>
+</tbody></table></div>
+<p><em>Table 3: Comprehensive Master Reference Matrix for First- and Second-Order Option Greeks in the Indian Derivatives Market.</em></p>
+
+    <section class="article-callout interactive-bsm-box" aria-label="Interactive NSE Nifty BSM Greek Calculator">
+      <div class="bsm-head">
+        <div>
+          <div class="paper-kicker" style="margin-bottom:0.2rem;">INTERACTIVE QUANTITATIVE LAB &bull; REAL-TIME BSM ENGINE</div>
+          <h3 style="margin:0;">NSE NIFTY 50 LIVE GREEK EXPLORER (65-UNIT LOT)</h3>
+        </div>
+        <div class="bsm-lot-toggle" role="group" aria-label="Position Unit Multiplier">
+          <button type="button" class="filter-pill is-active" data-qty="1">1 UNIT</button>
+          <button type="button" class="filter-pill" data-qty="65">1 LOT (65 QTY)</button>
+          <button type="button" class="filter-pill" data-qty="260">4 LOTS (260 QTY)</button>
+        </div>
+      </div>
+      <div class="bsm-inputs">
+        <label>SPOT (S) <input type="number" id="bsm-s" value="25930" step="50" /></label>
+        <label>STRIKE (K) <input type="number" id="bsm-k" value="25000" step="50" /></label>
+        <label>DTE (DAYS) <input type="number" id="bsm-dte" value="30" min="1" max="365" /></label>
+        <label>INDIA VIX (%) <input type="number" id="bsm-iv" value="15.0" step="0.5" min="5" max="85" /></label>
+        <label>TYPE
+          <select id="bsm-type">
+            <option value="put" selected>PUT (PE)</option>
+            <option value="call">CALL (CE)</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap" style="margin:0.9rem 0 0.2rem;">
+        <table class="data-table" id="live-bsm-table">
+          <thead>
+            <tr>
+              <th>Premium (₹)</th><th>Delta (Δ)</th><th>Gamma (Γ)</th><th>Theta (Θ/day)</th>
+              <th>Vega (V/1% IV)</th><th>Rho (ρ/1% r)</th><th>Vanna (/1% IV)</th><th>Charm (/day)</th><th>Vomma (/1% IV)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="live-bsm-row">
+              <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.78rem; color:var(--ink-charcoal); margin:0.5rem 0 0;">Calibrated to r = 6.50%, q = 1.20% (Dec 2026 NSE baseline). Toggle 1 Unit / 1 Lot (65) / 4 Lots (260) to inspect exact rupee P&amp;L sensitivities.</p>
+    </section>
+    
+<h2 id="5-practical-strategy-lab-three-worked-indian-market-case-studies">5. Practical Strategy Lab: Three Worked Indian Market Case Studies</h2>
+<p>To bridge mathematical theory and live NSE execution, this section models three realistic trading scenarios calibrated to the December 2026 NIFTY 50 contract (65 units/lot, Spot 25,930, $r = 6.50\%, q = 1.20\%$).</p>
+<h3>Scenario 1: Positional 90-Day NIFTY Bull Put Spread — Stress Test &amp; Cross-Greek Adjustment (65 Qty)</h3>
+<p><strong>Trade Setup:</strong> On Day 0 ($S = 25,930$, India VIX $= 14.5\%$, $90$ DTE), a trader initiates 1 lot (65 units) of a defined-risk <strong>25,000 / 24,200 Bull Put Spread</strong> (800-point width):</p>
+<ul>
+<li><strong>Short 1 Lot 25,000 PE</strong> @ ₹264.32 ($\Delta = -0.234$, $\Gamma = 1.64 \times 10^{-4}$, $\Theta = -₹2.25/\text{day}$, $\mathcal{V} = ₹39.39/1\%$)</li>
+<li><strong>Long 1 Lot 24,200 PE</strong> @ ₹113.05 ($\Delta = -0.119$, $\Gamma = 1.07 \times 10^{-4}$, $\Theta = -₹1.60/\text{day}$, $\mathcal{V} = ₹25.64/1\%$)</li>
+<li><strong>Net Entry Credit:</strong> <strong>₹151.27/unit = ₹9,833/lot</strong> | <strong>Breakeven:</strong> $25,000 - 151.27 = \mathbf{24,848.73}$ ($-4.17\%$ cushion) | <strong>Max Defined Loss:</strong> $(800 - 151.27) \times 65 = \mathbf{₹42,167/lot}$.</li>
+</ul>
+<p><strong>Mid-Trade Stress Test (Day 15, 75 DTE Remaining):</strong> Suppose global risk-off triggers a sharp <strong>800-point NIFTY selloff to 25,130</strong> ($-3.09\%$) while India VIX surges from <strong>14.5% to 21.5%</strong> (+7.0 vol points). Table 4 details how first- and second-order Greeks evolve across the shock.</p>
+<div class="table-wrap"><table class="data-table" data-table-index="4">
+<thead><tr>
+<th>Position State (1 Lot = 65 Qty)</th>
+<th>Spread Value (₹/lot)</th>
+<th>MTM P&amp;L (₹/lot)</th>
+<th>Short 25,000 PE $\Delta$</th>
+<th>Net Lot $\Delta$ (Shares)</th>
+<th>Net $\Gamma$ (/pt)</th>
+<th>Net $\Theta$ (₹/day)</th>
+<th>Net $\mathcal{V}$ (₹/1% IV)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Entry (Day 0: Spot 25,930, VIX 14.5%, 90 DTE)</strong></td>
+<td>₹9,833</td>
+<td>₹0</td>
+<td>−0.234</td>
+<td>+7.43</td>
+<td>−0.0037</td>
+<td>+₹42.28</td>
+<td>−₹893.71</td>
+</tr>
+<tr>
+<td><strong>Stress (Day 15: Spot 25,130, VIX 21.5%, 75 DTE)</strong></td>
+<td>₹19,980</td>
+<td><strong>−₹10,147</strong></td>
+<td><strong>−0.414</strong></td>
+<td>+8.00</td>
+<td>−0.0012</td>
+<td>+₹16.49</td>
+<td>−₹343.48</td>
+</tr>
+<tr>
+<td><strong>Post-Adjustment Iron Condor (+26,100/26,900 CE)</strong></td>
+<td>₹36,186*</td>
+<td>−₹10,147</td>
+<td>−0.414</td>
+<td><strong>+0.58</strong></td>
+<td><strong>−0.0046</strong></td>
+<td><strong>+₹86.73</strong></td>
+<td><strong>−₹664.70</strong></td>
+</tr>
+</tbody></table></div>
+<p><em>Table 4: Scenario 1 Greek Evolution and Iron Condor Conversion (</em>combined credit collected across Put + Call spreads totals ₹26,039/lot).*</p>
+<p><strong>Diagnosis &amp; Adjustment Rules:</strong> Notice two critical insights from Table 4. First, because the 24,200 long put wing absorbed part of the downside Gamma and Vanna explosion, net spread Delta remained contained at $+8.00$ shares even though the short 25,000 PE Delta nearly doubled from $-0.234$ to $-0.414$! However, daily Theta decayed from +₹42.28 to just +₹16.49 because the short put moved near the money while VIX surged, stalling recovery. Following systematic adjustment rules—triggered whenever <strong>Short Leg $|\Delta| \ge 0.40$</strong> or <strong>MTM drawdown reaches $1.0\times$ initial credit</strong>—the trader does <em>not</em> panic-close at peak VIX. Instead, because NSE requires zero extra margin for the opposite wing of an equidistant Iron Condor, the trader sells <strong>1 lot of the 26,100 / 26,900 Bear Call Spread</strong> at 75 DTE (21.5% VIX) for <strong>+₹249.33/unit (+₹16,206/lot)</strong>. This single adjustment immediately:</p>
+<ol>
+<li>Neutralizes directional Delta from $+8.00$ shares down to <strong>$+0.58$ shares</strong>;</li>
+<li>Multiplies daily Theta collection more than <strong>5-fold</strong> from +₹16.49 to <strong>+₹86.73/lot/day</strong>;</li>
+<li>Re-positions the trade to harvest elevated 21.5% Vega crush when India VIX mean-reverts, boosting total credit cushion to ₹26,039/lot and raising the profit zone up to 26,350 while lowering downside breakeven to 24,599.</li>
+</ol>
+<h3>Scenario 2: The RBI Policy / Budget Day IV Crush Trap (ATM Call Buyer)</h3>
+<p><strong>Trade Setup:</strong> On the afternoon preceding a major RBI MPC decision or Union Budget speech (3 DTE to Tuesday weekly expiry), NIFTY trades at $25,930$, and pre-event implied volatility spikes to <strong>22.5%</strong>. Anticipating a bullish surprise, a trader buys <strong>1 lot (65 units) of the ATM 25,950 CE</strong> at <strong>₹206.70/unit (₹13,436/lot)</strong> with entry Greeks $\Delta = +0.497$, $\Gamma = 7.54 \times 10^{-4}$, $\Theta = -₹37.00/\text{unit/day}$ (−₹2,405/lot/day), and $\mathcal{V} = +₹9.38/\text{unit/1\% IV}$ (+₹610/lot/1% IV).</p>
+<p><strong>Post-Event Outcome (Next Morning, 2 DTE):</strong> The trader&#x27;s macro call is <strong>100% right</strong>—NIFTY surges <strong>+150 points</strong> to <strong>26,080</strong>. Yet as the announcement concludes, uncertainty evaporates and implied volatility crushes by <strong>−8.50 vol points</strong> from $22.5\%$ down to $14.0\%$. The 25,950 CE re-prices to <strong>₹189.99/unit (₹12,350/lot)</strong>—a net loss of <strong>−₹1,086/lot (−8.08%)</strong>! Step-by-step exact attribution explains the paradox:</p>
+<ul>
+<li><strong>First-Order Delta Gain ($\Delta \cdot \Delta S$):</strong> $+0.497 \times 150 \times 65 = \mathbf{+₹4,850}$</li>
+<li><strong>Second-Order Gamma Boost ($\frac{1}{2}\Gamma \cdot \Delta S^2$):</strong> $+0.5 \times 0.000754 \times 150^2 \times 65 = \mathbf{+₹551}$ (Total Spot Move Effect: <strong>+₹5,397</strong>)</li>
+<li><strong>One-Day Theta Erosion (3 DTE $\to$ 2 DTE at 22.5% IV):</strong> <strong>−₹2,569</strong></li>
+<li><strong>India VIX Crush ($22.5\% \to 14.0\%$):</strong> <strong>−₹3,914</strong></li>
+<li><strong>Net Trade P&amp;L:</strong> $+₹5,397 - ₹2,569 - ₹3,914 = \mathbf{-₹1,086/lot}$.</li>
+</ul>
+<p><strong>Figure 5</strong> extends this exact multi-Greek Taylor-series decomposition to a credit spread on a turbulent day (30-DTE 25,300/24,700 Bull Put Spread experiencing a −200-point spot drop and +2.5% VIX spike): Delta (−₹1,798) and Vega (−₹1,586) dominate the −₹3,193 daily drawdown, proving that daily P&amp;L attribution separates directional error from volatility repricing.</p>
+<figure class="chart-figure"><img src="../assets/articles/greeks/fig5_multi_greek_pnl_waterfall.png" alt="Figure 5: Multi-Greek Daily P&amp;L Attribution Waterfall for a NIFTY Bull Put Spread" loading="lazy" /><figcaption>Figure 5: Multi-Greek Daily P&amp;L Attribution Waterfall for a NIFTY Bull Put Spread</figcaption></figure>
+<h3>Scenario 3: Portfolio-Level Greek Budgeting on a ₹10,00,000 NIFTY Options Account</h3>
+<p>Professional desks do not manage risk trade by trade; they govern the aggregate portfolio via strict <strong>Greek budgets</strong> calibrated to total account equity (Sinclair, 2020; Taleb, 1997). Consider a trader operating a <strong>₹10,00,000</strong> NSE derivatives account deploying <strong>4 lots (260 units)</strong> of a balanced 60-DTE NIFTY Iron Condor (<code>24,300 / 25,000 PE</code> and <code>26,900 / 27,600 CE</code> at Spot 25,930, IV 15.0%):</p>
+<ul>
+<li><strong>Total Premium Collected:</strong> ₹288.73/unit $\times$ 260 = <strong>₹75,071</strong> (approx. ₹5.2 Lakh SPAN + Exposure margin utilized, leaving ₹4.8 Lakh unencumbered cash buffer in liquid overnight ETFs/T-bills).</li>
+<li><strong>Net Portfolio Delta:</strong> <strong>−6.35 NIFTY shares</strong> (only ₹1.65 Lakh directional equivalent on a ₹10 Lakh account, well inside $\pm 15$ shares).</li>
+<li><strong>Net Portfolio Gamma:</strong> <strong>−0.0325 per point</strong> (a 200-point gap moves Delta by just $\mp 6.5$ shares and costs $-₹650$ in Gamma convexity).</li>
+<li><strong>Net Portfolio Theta:</strong> <strong>+₹683/day</strong> ($+0.068\%/\text{day}$ or $+2.05\%/\text{month}$ gross carry on ₹10 Lakh capital).</li>
+<li><strong>Net Portfolio Vega:</strong> <strong>−₹5,382 per +1% India VIX jump</strong> ($-0.538\%$ of account equity per 1 vol point).</li>
+</ul>
+<div class="table-wrap"><table class="data-table" data-table-index="5">
+<thead><tr>
+<th>Portfolio Greek</th>
+<th>₹10,00,000 Account Cap</th>
+<th>Live 4-Lot Iron Condor</th>
+<th>Operational Trigger When Breached</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Net Delta ($\Delta$)</strong></td>
+<td>$\pm 15$ NIFTY shares ($\pm 0.39\times$ notional cap)</td>
+<td><strong>−6.35 shares</strong> (Compliant)</td>
+<td>Roll untested spread wing inward or add micro-spread hedge</td>
+</tr>
+<tr>
+<td><strong>Net Gamma ($\Gamma$)</strong></td>
+<td>$\ge -0.050$ / pt (max ₹1,000 loss on 200-pt gap)</td>
+<td><strong>−0.0325 / pt</strong> (Compliant)</td>
+<td>Close/roll any leg before 14 DTE to avoid Tuesday Gamma cliff</td>
+</tr>
+<tr>
+<td><strong>Daily Theta ($\Theta$)</strong></td>
+<td>$+0.05\%$ to $+0.12\%$ of capital (+₹500–₹1,200/day)</td>
+<td><strong>+₹683 / day</strong> (Compliant)</td>
+<td>Reduce size in Low VIX ($&lt;12\%$) rather than over-leveraging</td>
+</tr>
+<tr>
+<td><strong>Net Vega ($\mathcal{V}$)</strong></td>
+<td>$\le 0.60\%$ of capital per +1% VIX (−₹6,000 cap)</td>
+<td><strong>−₹5,382 / 1% VIX</strong> (Compliant)</td>
+<td>Buy calendarized long-Vega backstop or halve lots if VIX $&lt;12\%$</td>
+</tr>
+</tbody></table></div>
+<p><em>Table 5: Institutional Portfolio-Level Greek Budget Framework for a ₹10,00,000 NSE NIFTY Options Account.</em></p>
+<h2 id="6-conclusion">6. Conclusion</h2>
+<p>Decoding Option Greeks transforms Indian index options trading from an unequal wager against institutional algorithms into a transparent, auditable engineering discipline. Across NSE&#x27;s December 2026 microstructure—defined by 65-unit NIFTY contracts, Tuesday expirations, $6.50\%$ domestic carry, $0.15\%$ sell-side STT, and sudden India VIX regime shifts—every rupee of mark-to-market P&amp;L traces cleanly back to Delta, Gamma, Theta, Vega, Rho, Vanna, Charm, and Vomma. Practitioners who respect the non-linearity of Tuesday expiry Gamma, avoid buying inflated pre-event Vega into RBI or Budget announcements, monitor Vanna-driven margin stress, and enforce strict portfolio Greek budgets on capital position themselves on the sustainable side of the Indian derivatives market.</p>
+<h2 id="references">References</h2>
+<p>Bakshi, G., Cao, C., &amp; Chen, Z. (1997). Empirical performance of alternative option pricing models. <em>The Journal of Finance</em>, 52(5), 2003–2049.</p>
+<p>Black, F., &amp; Scholes, M. (1973). The pricing of options and corporate liabilities. <em>Journal of Political Economy</em>, 81(3), 637–654.</p>
+<p>Hull, J. C. (2022). <em>Options, futures, and other derivatives</em> (11th ed.). Pearson.</p>
+<p>Kakati, R. P. (2006). Effectiveness of the Black-Scholes model for pricing options in Indian option market. <em>ICFAI Journal of Derivatives Markets</em>, 3, 7–21.</p>
+<p>McMillan, L. G. (2012). <em>Options as a strategic investment</em> (5th ed.). New York Institute of Finance / Penguin.</p>
+<p>Merton, R. C. (1973). Theory of rational option pricing. <em>Bell Journal of Economics and Management Science</em>, 4(1), 141–183.</p>
+<p>Misra, D., Kannan, R., &amp; Misra, S. D. (2006). Implied volatility surfaces: A study of NSE NIFTY options. <em>International Research Journal of Finance and Economics</em>, 6, 7–23.</p>
+<p>Natenberg, S. (2014). <em>Option volatility and pricing: Advanced trading strategies and techniques</em> (2nd ed.). McGraw-Hill Education.</p>
+<p>National Stock Exchange of India. (2025a). <em>Revision in expiry day of index and stock derivatives contracts</em> (Circular Nos. NSE/FAOP/68589, NSE/FAOP/68685, &amp; NSE/FAOP/68747). NSE Futures &amp; Options Department.</p>
+<p>National Stock Exchange of India. (2025b). <em>Revision in market lot of index derivatives contracts</em> (Circular No. NSE/FAOP/70616). NSE Futures &amp; Options Department.</p>
+<p>Pradeep Kumar, G., &amp; Saravanan, S. (2013). Prediction of stock option prices using volatility (GARCH (1, 1)) adjusted Black Scholes option pricing model. <em>Indian Journal of Finance</em>, 7(9), 36–43.</p>
+<p>Securities and Exchange Board of India. (2024). <em>Analysis of profit and loss of individual traders dealing in equity futures and options (FY22–FY24)</em>. Department of Economic and Policy Analysis, SEBI.</p>
+<p>Securities and Exchange Board of India. (2026). <em>Follow-up study on individual trader participation and profit and loss in the equity derivatives segment (FY25–FY26)</em>. SEBI.</p>
+<p>Sinclair, E. (2013). <em>Volatility trading</em> (2nd ed.). John Wiley &amp; Sons.</p>
+<p>Sinclair, E. (2020). <em>Positional option trading: An advanced guide</em>. John Wiley &amp; Sons.</p>
+<p>Taleb, N. N. (1997). <em>Dynamic hedging: Managing vanilla and exotic options</em>. John Wiley &amp; Sons.</p>
+<p>Tripathi, V., &amp; Gupta, S. (2010). <em>Effectiveness of the skewness and kurtosis adjusted Black-Scholes model in pricing Nifty call options</em> (SSRN Working Paper No. 1956071). SSRN Electronic Journal.</p>
+      </div>
+    </article>
+  </main>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
+  <script>
+  (function() {
+    // 1. Interactive Master Greek Reference Table Filter & Search
+    const ctrl = document.getElementById('master-greek-controls');
+    const masterTbl = document.querySelector('table[data-table-index="3"]');
+    if (ctrl && masterTbl) {
+      let activeGroup = 'all';
+      const rows = Array.from(masterTbl.querySelectorAll('tbody tr'));
+      const searchEl = document.getElementById('greek-search-input');
+
+      function applyFilter() {
+        const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        rows.forEach((tr) => {
+          const grpOk = activeGroup === 'all' || tr.dataset.greekGroup === activeGroup;
+          const txtOk = !q || tr.textContent.toLowerCase().includes(q);
+          tr.style.display = (grpOk && txtOk) ? '' : 'none';
+        });
+      }
+
+      ctrl.querySelectorAll('button[data-greek-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ctrl.querySelectorAll('button[data-greek-group]').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeGroup = btn.dataset.greekGroup;
+          applyFilter();
+        });
+      });
+      if (searchEl) searchEl.addEventListener('input', applyFilter);
+    }
+
+    // 2. Interactive Live NSE NIFTY BSM Greek Calculator
+    function normPdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+    function normCdf(x) {
+      const a1=0.254829592, a2=-0.284496736, a3=1.421413741, a4=-1.453152027, a5=1.061405429, p=0.3275911;
+      const sign = x < 0 ? -1 : 1;
+      const ax = Math.abs(x) / Math.sqrt(2);
+      const t = 1 / (1 + p * ax);
+      const y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-ax * ax);
+      return 0.5 * (1 + sign * y);
+    }
+
+    let qtyMult = 1;
+    const inputs = ['bsm-s','bsm-k','bsm-dte','bsm-iv','bsm-type'].map(id => document.getElementById(id));
+    function recalcBsm() {
+      const S = parseFloat(document.getElementById('bsm-s').value) || 25930;
+      const K = parseFloat(document.getElementById('bsm-k').value) || 25000;
+      const dte = Math.max(1, parseFloat(document.getElementById('bsm-dte').value) || 30);
+      const sig = Math.max(0.01, (parseFloat(document.getElementById('bsm-iv').value) || 15) / 100);
+      const otype = document.getElementById('bsm-type').value;
+      const r = 0.065, q = 0.012, T = dte / 365;
+      const sqT = Math.sqrt(T);
+      const d1 = (Math.log(S / K) + (r - q + 0.5 * sig * sig) * T) / (sig * sqT);
+      const d2 = d1 - sig * sqT;
+      const dq = Math.exp(-q * T), dr = Math.exp(-r * T), pdf = normPdf(d1);
+
+      let price, delta, thetaAnn, rhoRaw, charmAnn;
+      if (otype === 'call') {
+        price = S * dq * normCdf(d1) - K * dr * normCdf(d2);
+        delta = dq * normCdf(d1);
+        thetaAnn = -(S * dq * pdf * sig) / (2 * sqT) - r * K * dr * normCdf(d2) + q * S * dq * normCdf(d1);
+        rhoRaw = K * T * dr * normCdf(d2);
+        charmAnn = q * dq * normCdf(d1) - dq * pdf * ((2 * (r - q) * T - d2 * sig * sqT) / (2 * T * sig * sqT));
+      } else {
+        price = K * dr * normCdf(-d2) - S * dq * normCdf(-d1);
+        delta = dq * (normCdf(d1) - 1);
+        thetaAnn = -(S * dq * pdf * sig) / (2 * sqT) + r * K * dr * normCdf(-d2) - q * S * dq * normCdf(-d1);
+        rhoRaw = -K * T * dr * normCdf(-d2);
+        charmAnn = -q * dq * normCdf(-d1) - dq * pdf * ((2 * (r - q) * T - d2 * sig * sqT) / (2 * T * sig * sqT));
+      }
+      const gamma = (dq * pdf) / (S * sig * sqT);
+      const vega1 = S * dq * pdf * sqT * 0.01;
+      const vanna1 = -dq * pdf * (d2 / sig) * 0.01;
+      const vomma1 = (S * dq * pdf * sqT) * (d1 * d2 / sig) * 0.0001;
+
+      const row = document.getElementById('live-bsm-row');
+      if (!row) return;
+      const fmt = (v, d=2) => (v * qtyMult).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+      row.innerHTML = [
+        '₹' + fmt(price, 2),
+        (delta * qtyMult).toFixed(qtyMult === 1 ? 3 : 2),
+        (gamma * qtyMult).toFixed(qtyMult === 1 ? 6 : 4),
+        '₹' + fmt(thetaAnn / 365, 2),
+        '₹' + fmt(vega1, 2),
+        '₹' + fmt(rhoRaw * 0.01, 2),
+        (vanna1 * qtyMult).toFixed(4),
+        ((charmAnn / 365) * qtyMult).toFixed(4),
+        '₹' + fmt(vomma1, 2)
+      ].map(x => `<td>${x}</td>`).join('');
+    }
+
+    document.querySelectorAll('.bsm-lot-toggle button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bsm-lot-toggle button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        qtyMult = parseInt(btn.dataset.qty, 10) || 1;
+        recalcBsm();
+      });
+    });
+    inputs.forEach(el => { if (el) el.addEventListener('input', recalcBsm); });
+    recalcBsm();
+  })();
+  </script>
+</body>
+</html>

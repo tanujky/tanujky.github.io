@@ -46,7 +46,8 @@
       publishedPapers: [
         { label: 'SCOPUS PAPER (2026) →', url: 'articles/blockchain-financial-inclusion-india.html' },
         { label: 'ABDC PAPER (2025) →', url: 'articles/cryptocurrency-adoption-economic-empowerment-india.html' },
-        { label: '4 DERIVATIVES PAPERS ↓', url: '#research' }
+        { label: 'OPTION GREEKS MONOGRAPH →', url: 'articles/decoding-option-greeks-indian-derivatives-market.html' },
+        { label: '5 DERIVATIVES PAPERS ↓', url: '#research' }
       ]
     },
     tickerItems: [
@@ -207,6 +208,19 @@
         badge: 'ABDC',
         pageUrl: 'articles/cryptocurrency-adoption-economic-empowerment-india.html',
         githubMdUrl: 'https://github.com/tanujky/tanujky.github.io/blob/main/articles/cryptocurrency-adoption-economic-empowerment-india.md'
+      },
+      {
+        type: 'DERIVATIVES MONOGRAPH • FIRST- & SECOND-ORDER GREEKS',
+        year: 'DEC 2026',
+        title: 'Decoding Option Greeks in the Indian Derivatives Market: A Comprehensive Practitioner and Empirical Guide to First- and Second-Order Sensitivities on NSE',
+        venue: 'Indian Equity Derivatives Research Series • 4,356 Words • 6 Quantitative Charts (300 DPI) • Interactive BSM Lab',
+        description:
+          'Exhaustive practitioner and empirical guide calibrated to Nifty 50 (Spot 25,930, 65-unit lot, Tuesday expiry, r = 6.50%, q = 1.20%). Models all 8 Greeks (Δ, Θ, V, ρ, Γ, Vanna, Charm, Vomma), RBI MPC VIX crush, 90-day Bull Put Spread stress testing, and ₹10 Lakh portfolio Greek budgeting with APA 7th citations.',
+        categories: ['finance', 'academic'],
+        badge: 'MONOGRAPH',
+        pageUrl: 'articles/decoding-option-greeks-indian-derivatives-market.html',
+        githubMdUrl: 'https://github.com/tanujky/tanujky.github.io/blob/main/articles/decoding-option-greeks-indian-derivatives-market.md',
+        docxUrl: 'assets/articles/docx/Decoding_Option_Greeks_Indian_Derivatives_Market.docx'
       },
       {
         type: 'DERIVATIVES WORKING PAPER 01 • NIFTY 50 (65 LOT)',
